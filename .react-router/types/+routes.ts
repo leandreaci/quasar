@@ -14,20 +14,41 @@ type Pages = {
   "/": {
     params: {};
   };
+  "/finance": {
+    params: {};
+  };
+  "/finance/new": {
+    params: {};
+  };
 };
 
 type RouteFiles = {
   "root.tsx": {
     id: "root";
+    page: "/" | "/finance" | "/finance/new";
+  };
+  "components/AdminLayout.tsx": {
+    id: "components/AdminLayout";
+    page: "/" | "/finance" | "/finance/new";
+  };
+  "routes/dashboard.tsx": {
+    id: "routes/dashboard";
     page: "/";
   };
-  "routes/home.tsx": {
-    id: "routes/home";
-    page: "/";
+  "routes/finance.tsx": {
+    id: "routes/finance";
+    page: "/finance";
+  };
+  "routes/new-transaction.tsx": {
+    id: "routes/new-transaction";
+    page: "/finance/new";
   };
 };
 
 type RouteModules = {
   "root": typeof import("./src/root.tsx");
-  "routes/home": typeof import("./src/routes/home.tsx");
+  "components/AdminLayout": typeof import("./src/components/AdminLayout.tsx");
+  "routes/dashboard": typeof import("./src/routes/dashboard.tsx");
+  "routes/finance": typeof import("./src/routes/finance.tsx");
+  "routes/new-transaction": typeof import("./src/routes/new-transaction.tsx");
 };

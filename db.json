@@ -1,0 +1,27 @@
+{
+  "transactions": [
+    {
+      "id": "1",
+      "description": "Venda de Deck Commander",
+      "amount": 1200.5,
+      "type": "income",
+      "categoryId": "1",
+      "date": "2026-05-13T10:00:00.000Z"
+    },
+    {
+      "id": "2",
+      "description": "Pagamento Aluguel",
+      "amount": 2500,
+      "type": "expense",
+      "categoryId": "3",
+      "date": "2026-05-13T11:00:00.000Z"
+    }
+  ],
+  "categories": [
+    { "id": "1", "name": "Venda de Cartas", "color": "#10b981" },
+    { "id": "2", "name": "Inscrição Torneio", "color": "#3b82f6" },
+    { "id": "3", "name": "Aluguel / Luz", "color": "#ef4444" },
+    { "id": "4", "name": "Compra de Estoque", "color": "#f59e0b" },
+    { "id": "5", "name": "Outros", "color": "#6b7280" }
+  ]
+}

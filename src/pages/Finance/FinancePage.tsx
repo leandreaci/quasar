@@ -2,12 +2,12 @@ import { useState, useEffect, useMemo } from 'react';
 import { NavLink } from 'react-router';
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
-import * as yup from 'yup';
 import { Tabs } from '@base-ui/react';
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip as RechartsTooltip, Legend } from 'recharts';
 import { financeService, type TransactionFilters } from '../../services/financeService';
 import { type Transaction, type Category } from '../../types/finance';
 import { formatCurrency } from '../../utils/format';
+import { categorySchema } from '../../schemas/categorySchema';
 
 export default function FinancePage() {
   const [transactions, setTransactions] = useState<Transaction[]>([]);
@@ -319,10 +319,7 @@ const PRESET_COLORS = [
   '#4b5563', // Gray
 ];
 
-const categorySchema = yup.object({
-  name: yup.string().required('Nome da categoria é obrigatório').min(2, 'O nome deve ter pelo menos 2 caracteres'),
-  color: yup.string().required('Selecione uma cor').matches(/^#[0-9A-Fa-f]{6}$/, 'Cor inválida'),
-}).required();
+
 
 function CategoryForm({ onSave, editingCategory, onCancelEdit }: { onSave: (data: { name: string, color: string }) => Promise<void>, editingCategory: Category | null, onCancelEdit?: () => void }) {
   const {

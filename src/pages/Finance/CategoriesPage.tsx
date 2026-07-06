@@ -2,14 +2,9 @@ import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router';
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
-import * as yup from 'yup';
 import { financeService } from '../../services/financeService';
 import { type Category } from '../../types/finance';
-
-const schema = yup.object({
-  name: yup.string().required('Nome da categoria é obrigatório').min(2, 'O nome deve ter pelo menos 2 caracteres'),
-  color: yup.string().required('Selecione uma cor').matches(/^#[0-9A-Fa-f]{6}$/, 'Cor inválida'),
-}).required();
+import { categorySchema } from '../../schemas/categorySchema';
 
 interface CategoryFormData {
   name: string;
@@ -42,7 +37,7 @@ export default function CategoriesPage() {
     reset,
     formState: { errors },
   } = useForm<CategoryFormData>({
-    resolver: yupResolver(schema) as any,
+    resolver: yupResolver(categorySchema) as any,
     defaultValues: {
       name: '',
       color: '#9333ea',

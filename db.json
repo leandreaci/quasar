@@ -22,7 +22,23 @@
       "amount": 2343,
       "description": "teste",
       "date": "2026-07-06T19:31:52.296Z",
-      "id": "L_S_0s8-3cI"
+      "id": "4"
+    },
+    {
+      "description": "Aporte ",
+      "amount": 5000,
+      "type": "income",
+      "categoryId": "gidV2I7iBrA",
+      "date": "2026-07-06T19:59:29.055Z",
+      "id": "5"
+    },
+    {
+      "description": "Compra de agua",
+      "amount": 20,
+      "type": "expense",
+      "categoryId": "5",
+      "date": "2026-07-06T20:01:30.549Z",
+      "id": "mGhHq0EasQI"
     }
   ],
   "categories": [
@@ -50,6 +66,11 @@
       "id": "5",
       "name": "Outros",
       "color": "#6b7280"
+    },
+    {
+      "name": "Investimento",
+      "color": "#059669",
+      "id": "6"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

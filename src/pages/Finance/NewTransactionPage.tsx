@@ -2,24 +2,10 @@ import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router';
 import { useForm, useWatch } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
-import * as yup from 'yup';
 import { financeService } from '../../services/financeService';
 import { type Category, type TransactionType } from '../../types/finance';
-
 import { formatCurrencyInput, parseCurrencyString } from '../../utils/format';
-
-const schema = yup.object({
-  description: yup.string().required('Descrição é obrigatória'),
-  amount: yup.string()
-    .required('Valor é obrigatório')
-    .test('positive-number', 'O valor deve ser maior que zero', (value) => {
-      if (!value) return false;
-      const parsed = parseCurrencyString(value);
-      return parsed > 0;
-    }),
-  type: yup.string().oneOf(['income', 'expense']).required(),
-  categoryId: yup.string().required('Selecione uma categoria'),
-}).required();
+import { transactionSchema } from '../../schemas/transactionSchema';
 
 interface TransactionFormData {
   description: string;
@@ -39,7 +25,7 @@ export default function NewTransactionPage() {
     control,
     formState: { errors },
   } = useForm<TransactionFormData>({
-    resolver: yupResolver(schema) as any,
+    resolver: yupResolver(transactionSchema) as any,
     defaultValues: {
       description: '',
       amount: '',

@@ -23,16 +23,24 @@ type Pages = {
   "/finance/new": {
     params: {};
   };
+  "/torneios": {
+    params: {};
+  };
+  "/torneios/:id": {
+    params: {
+      "id": string;
+    };
+  };
 };
 
 type RouteFiles = {
   "root.tsx": {
     id: "root";
-    page: "/" | "/finance" | "/finance/categories" | "/finance/new";
+    page: "/" | "/finance" | "/finance/categories" | "/finance/new" | "/torneios" | "/torneios/:id";
   };
   "components/AdminLayout.tsx": {
     id: "components/AdminLayout";
-    page: "/" | "/finance" | "/finance/categories" | "/finance/new";
+    page: "/" | "/finance" | "/finance/categories" | "/finance/new" | "/torneios" | "/torneios/:id";
   };
   "pages/Dashboard/DashboardPage.tsx": {
     id: "pages/Dashboard/DashboardPage";
@@ -50,6 +58,14 @@ type RouteFiles = {
     id: "pages/Finance/NewTransactionPage";
     page: "/finance/new";
   };
+  "pages/Tournaments/TournamentsPage.tsx": {
+    id: "pages/Tournaments/TournamentsPage";
+    page: "/torneios";
+  };
+  "pages/Tournaments/TournamentDetailsPage.tsx": {
+    id: "pages/Tournaments/TournamentDetailsPage";
+    page: "/torneios/:id";
+  };
 };
 
 type RouteModules = {
@@ -59,4 +75,6 @@ type RouteModules = {
   "pages/Finance/FinancePage": typeof import("./src/pages/Finance/FinancePage.tsx");
   "pages/Finance/CategoriesPage": typeof import("./src/pages/Finance/CategoriesPage.tsx");
   "pages/Finance/NewTransactionPage": typeof import("./src/pages/Finance/NewTransactionPage.tsx");
+  "pages/Tournaments/TournamentsPage": typeof import("./src/pages/Tournaments/TournamentsPage.tsx");
+  "pages/Tournaments/TournamentDetailsPage": typeof import("./src/pages/Tournaments/TournamentDetailsPage.tsx");
 };

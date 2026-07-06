@@ -26,7 +26,7 @@ export default function AdminLayout() {
             <p className="text-[10px] font-black text-purple-400 uppercase tracking-widest">Gestão</p>
           </div>
           <MenuLink to="/estoque" icon={<i className="fa-solid fa-box"></i>} disabled>Estoque</MenuLink>
-          <MenuLink to="/torneios" icon={<i className="fa-solid fa-trophy"></i>} disabled>Torneios</MenuLink>
+          <MenuLink to="/torneios" icon={<i className="fa-solid fa-trophy"></i>}>Torneios</MenuLink>
           <MenuLink to="/clientes" icon={<i className="fa-solid fa-users"></i>} disabled>Clientes</MenuLink>
         </nav>
 

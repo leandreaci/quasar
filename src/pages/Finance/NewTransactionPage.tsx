@@ -71,7 +71,7 @@ export default function NewTransactionPage() {
           onClick={() => navigate(-1)}
           className="h-10 w-10 flex items-center justify-center rounded-xl bg-white border border-slate-200 text-slate-400 hover:text-purple-600 hover:border-purple-200 transition-all shadow-sm"
         >
-          ←
+          <i className="fa-solid fa-arrow-left text-sm"></i>
         </button>
         <div>
           <h1 className="text-2xl font-black text-purple-950 tracking-tight">Novo Lançamento</h1>
@@ -178,7 +178,7 @@ export default function NewTransactionPage() {
       </div>
 
       <div className="mt-8 bg-amber-50 border border-amber-100 p-6 rounded-3xl flex gap-4 items-start">
-        <span className="text-xl">💡</span>
+        <i className="fa-solid fa-lightbulb text-amber-500 text-lg mt-0.5"></i>
         <div>
           <h4 className="text-amber-900 font-bold text-sm mb-1">Dica Quasar</h4>
           <p className="text-amber-800/80 text-xs font-medium leading-relaxed">

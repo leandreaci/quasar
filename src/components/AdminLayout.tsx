@@ -20,14 +20,14 @@ export default function AdminLayout() {
         </div>
 
         <nav className="flex-1 px-4 py-6 space-y-2">
-          <MenuLink to="/" end icon="🏠">Dashboard</MenuLink>
-          <MenuLink to="/finance" icon="💰">Financeiro</MenuLink>
+          <MenuLink to="/" end icon={<i className="fa-solid fa-house"></i>}>Dashboard</MenuLink>
+          <MenuLink to="/finance" icon={<i className="fa-solid fa-wallet"></i>}>Financeiro</MenuLink>
           <div className="pt-4 pb-2 px-3">
             <p className="text-[10px] font-black text-purple-400 uppercase tracking-widest">Gestão</p>
           </div>
-          <MenuLink to="/estoque" icon="📦" disabled>Estoque</MenuLink>
-          <MenuLink to="/torneios" icon="🏆" disabled>Torneios</MenuLink>
-          <MenuLink to="/clientes" icon="👥" disabled>Clientes</MenuLink>
+          <MenuLink to="/estoque" icon={<i className="fa-solid fa-box"></i>} disabled>Estoque</MenuLink>
+          <MenuLink to="/torneios" icon={<i className="fa-solid fa-trophy"></i>} disabled>Torneios</MenuLink>
+          <MenuLink to="/clientes" icon={<i className="fa-solid fa-users"></i>} disabled>Clientes</MenuLink>
         </nav>
 
         <div className="p-4 border-t border-purple-800/50 bg-purple-950/30">
@@ -54,8 +54,8 @@ export default function AdminLayout() {
           </div>
 
           <div className="flex items-center gap-4">
-            <button className="h-9 w-9 flex items-center justify-center rounded-lg hover:bg-slate-100 transition-colors text-slate-500">
-              🔔
+            <button className="h-9 w-9 flex items-center justify-center rounded-lg hover:bg-slate-100 transition-colors text-slate-500 text-sm">
+              <i className="fa-solid fa-bell"></i>
             </button>
           </div>
         </header>
@@ -69,7 +69,7 @@ export default function AdminLayout() {
   );
 }
 
-function MenuLink({ to, children, icon, end, disabled }: { to: string, children: React.ReactNode, icon: string, end?: boolean, disabled?: boolean }) {
+function MenuLink({ to, children, icon, end, disabled }: { to: string, children: React.ReactNode, icon: React.ReactNode, end?: boolean, disabled?: boolean }) {
   if (disabled) {
     return (
       <div className="flex items-center gap-3 px-4 py-3 rounded-xl text-purple-300/40 text-sm font-bold cursor-not-allowed grayscale">

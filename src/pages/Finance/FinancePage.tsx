@@ -160,7 +160,7 @@ export default function FinancePage() {
                   {transactions.length === 0 ? (
                     <div className="p-16 text-center">
                       <div className="w-16 h-16 bg-purple-50 rounded-full flex items-center justify-center mx-auto mb-4">
-                        <span className="text-2xl text-purple-200">∅</span>
+                        <i className="fa-solid fa-folder-open text-purple-200 text-xl"></i>
                       </div>
                       <p className="text-slate-400 text-sm font-medium">Nenhuma transação encontrada.</p>
                       <button
@@ -175,7 +175,7 @@ export default function FinancePage() {
                       <div key={t.id} className="p-5 flex justify-between items-center hover:bg-purple-50/30 transition-colors group">
                         <div className="flex gap-4 items-center">
                           <div className={`w-12 h-12 rounded-2xl flex items-center justify-center text-lg shadow-sm ${t.type === 'income' ? 'bg-emerald-50 text-emerald-600' : 'bg-rose-50 text-rose-600'}`}>
-                            {t.type === 'income' ? '↓' : '↑'}
+                            {t.type === 'income' ? <i className="fa-solid fa-arrow-down text-sm"></i> : <i className="fa-solid fa-arrow-up text-sm"></i>}
                           </div>
                           <div>
                             <p className="font-bold text-slate-800 text-sm group-hover:text-purple-900 transition-colors">{t.description}</p>
@@ -230,7 +230,7 @@ export default function FinancePage() {
                               className="h-6 w-6 flex items-center justify-center rounded bg-purple-50 hover:bg-purple-100 text-purple-700 hover:scale-105 transition-all cursor-pointer border border-purple-100 text-xs"
                               title="Editar Categoria"
                             >
-                              ✏️
+                              <i className="fa-solid fa-pencil text-[10px]"></i>
                             </button>
                             <span className="text-[9px] font-black text-slate-400 uppercase tracking-widest bg-slate-50 px-2 py-0.5 rounded">
                               ID: {c.id}
@@ -392,7 +392,7 @@ function CategoryForm({ onSave, editingCategory, onCancelEdit }: { onSave: (data
             style={{ backgroundColor: !PRESET_COLORS.includes(selectedColor) ? selectedColor : '#ffffff' }}
             title="Cor personalizada"
           >
-            <span className={`text-[12px] font-bold ${!PRESET_COLORS.includes(selectedColor) ? 'text-white' : 'text-slate-400'}`}>🎨</span>
+            <i className={`fa-solid fa-palette text-xs ${!PRESET_COLORS.includes(selectedColor) ? 'text-white' : 'text-slate-400'}`}></i>
             <input
               type="color"
               className="absolute inset-0 opacity-0 w-full h-full cursor-pointer"

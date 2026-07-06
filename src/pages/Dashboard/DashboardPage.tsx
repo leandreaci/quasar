@@ -30,10 +30,10 @@ export default function DashboardPage() {
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        <StatCard title="Saldo em Caixa" value={formatCurrency(balance.total)} icon="💰" color="text-purple-600" />
-        <StatCard title="Vendas do Mês" value={formatCurrency(balance.incomes)} icon="📈" color="text-emerald-600" />
-        <StatCard title="Novos Pedidos" value="24" icon="📦" color="text-blue-600" />
-        <StatCard title="Jogadores Ativos" value="156" icon="🎮" color="text-orange-600" />
+        <StatCard title="Saldo em Caixa" value={formatCurrency(balance.total)} icon={<i className="fa-solid fa-wallet text-purple-600"></i>} color="text-purple-600" />
+        <StatCard title="Vendas do Mês" value={formatCurrency(balance.incomes)} icon={<i className="fa-solid fa-chart-line text-emerald-600"></i>} color="text-emerald-600" />
+        <StatCard title="Novos Pedidos" value="24" icon={<i className="fa-solid fa-box text-blue-600"></i>} color="text-blue-600" />
+        <StatCard title="Jogadores Ativos" value="156" icon={<i className="fa-solid fa-gamepad text-orange-600"></i>} color="text-orange-600" />
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
@@ -45,8 +45,8 @@ export default function DashboardPage() {
           <div className="space-y-4">
             {recent.map(t => (
               <div key={t.id} className="flex items-center gap-4 p-3 hover:bg-slate-50 rounded-xl transition-colors">
-                <div className={`h-10 w-10 rounded-lg flex items-center justify-center text-lg ${t.type === 'income' ? 'bg-emerald-50 text-emerald-600' : 'bg-rose-50 text-rose-600'}`}>
-                  {t.type === 'income' ? '↓' : '↑'}
+                <div className={`h-10 w-10 rounded-lg flex items-center justify-center ${t.type === 'income' ? 'bg-emerald-50 text-emerald-600' : 'bg-rose-50 text-rose-600'}`}>
+                  {t.type === 'income' ? <i className="fa-solid fa-arrow-down text-sm"></i> : <i className="fa-solid fa-arrow-up text-sm"></i>}
                 </div>
                 <div className="flex-1">
                   <p className="text-sm font-bold text-slate-800">{t.description}</p>
@@ -82,11 +82,11 @@ export default function DashboardPage() {
   );
 }
 
-function StatCard({ title, value, icon, color }: { title: string, value: string, icon: string, color: string }) {
+function StatCard({ title, value, icon, color }: { title: string, value: string, icon: React.ReactNode, color: string }) {
   return (
     <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition-shadow">
       <div className="flex justify-between items-start mb-4">
-        <span className="text-2xl">{icon}</span>
+        <span className="text-xl">{icon}</span>
         <span className="text-[10px] font-black text-emerald-500 bg-emerald-50 px-2 py-0.5 rounded-full">+12%</span>
       </div>
       <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1">{title}</p>

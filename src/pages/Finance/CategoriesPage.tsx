@@ -100,7 +100,7 @@ export default function CategoriesPage() {
           onClick={() => navigate(-1)}
           className="h-10 w-10 flex items-center justify-center rounded-xl bg-white border border-slate-200 text-slate-400 hover:text-purple-600 hover:border-purple-200 transition-all shadow-sm cursor-pointer"
         >
-          ←
+          <i className="fa-solid fa-arrow-left text-sm"></i>
         </button>
         <div>
           <h1 className="text-3xl font-extrabold text-purple-900 tracking-tight">Categorias</h1>
@@ -153,12 +153,12 @@ export default function CategoriesPage() {
                 ))}
                 
                 {/* Custom Color Input */}
-                <label 
+                 <label 
                   className={`h-8 w-8 rounded-full border-2 transition-all cursor-pointer flex items-center justify-center relative ${!PRESET_COLORS.includes(selectedColor) ? 'border-purple-900 scale-110 shadow' : 'border-slate-200 hover:scale-105'}`}
                   style={{ backgroundColor: !PRESET_COLORS.includes(selectedColor) ? selectedColor : '#ffffff' }}
                   title="Cor personalizada"
                 >
-                  <span className={`text-[14px] font-bold ${!PRESET_COLORS.includes(selectedColor) ? 'text-white' : 'text-slate-400'}`}>🎨</span>
+                  <i className={`fa-solid fa-palette text-sm ${!PRESET_COLORS.includes(selectedColor) ? 'text-white' : 'text-slate-400'}`}></i>
                   <input
                     type="color"
                     className="absolute inset-0 opacity-0 w-full h-full cursor-pointer"
@@ -202,7 +202,7 @@ export default function CategoriesPage() {
               {categories.length === 0 ? (
                 <div className="p-16 text-center">
                   <div className="w-16 h-16 bg-purple-50 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <span className="text-2xl text-purple-200">∅</span>
+                    <i className="fa-solid fa-folder-open text-purple-200 text-xl"></i>
                   </div>
                   <p className="text-slate-400 text-sm font-medium">Nenhuma categoria cadastrada.</p>
                 </div>
@@ -224,7 +224,7 @@ export default function CategoriesPage() {
                         className="h-8 w-8 flex items-center justify-center rounded-lg bg-purple-50 hover:bg-purple-100 text-purple-700 hover:scale-105 transition-all cursor-pointer border border-purple-100"
                         title="Editar Categoria"
                       >
-                        ✏️
+                        <i className="fa-solid fa-pencil text-xs"></i>
                       </button>
                       <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest bg-slate-50 px-2.5 py-1 rounded-full group-hover:bg-purple-50 group-hover:text-purple-700 transition-all">
                         ID: {c.id}

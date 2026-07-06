@@ -7,9 +7,9 @@ export default function AdminLayout() {
       <aside className="fixed inset-y-0 left-0 w-64 bg-purple-900 text-purple-100 flex flex-col shadow-2xl z-50">
         <div className="p-6 flex items-center gap-3">
           <div className="h-10 w-10 bg-white rounded-xl overflow-hidden flex items-center justify-center shadow-inner border border-purple-800/30">
-            <img 
-              src="https://repositorio.sbrauble.com/arquivos/up/ecom/logo/6977a2a398386-4dhz8-jldw4-2230066046977a2a39838e.jpg" 
-              alt="Void Logo" 
+            <img
+              src="https://repositorio.sbrauble.com/arquivos/up/ecom/logo/6977a2a398386-4dhz8-jldw4-2230066046977a2a39838e.jpg"
+              alt="Void Logo"
               className="h-full w-full object-cover"
             />
           </div>
@@ -21,7 +21,7 @@ export default function AdminLayout() {
 
         <nav className="flex-1 px-4 py-6 space-y-2">
           <MenuLink to="/" end icon="🏠">Dashboard</MenuLink>
-          <MenuLink to="/financeiro" icon="💰">Financeiro</MenuLink>
+          <MenuLink to="/finance" icon="💰">Financeiro</MenuLink>
           <div className="pt-4 pb-2 px-3">
             <p className="text-[10px] font-black text-purple-400 uppercase tracking-widest">Gestão</p>
           </div>
@@ -52,18 +52,11 @@ export default function AdminLayout() {
             <span className="text-slate-300">/</span>
             <span className="text-purple-900 font-bold capitalize">Dashboard</span>
           </div>
-          
+
           <div className="flex items-center gap-4">
             <button className="h-9 w-9 flex items-center justify-center rounded-lg hover:bg-slate-100 transition-colors text-slate-500">
               🔔
             </button>
-            <div className="h-8 w-[1px] bg-slate-200 mx-2"></div>
-            <NavLink 
-              to="/financeiro/novo"
-              className="bg-purple-600 hover:bg-purple-700 text-white text-xs font-black px-4 py-2 rounded-lg transition-all shadow-lg shadow-purple-100 uppercase tracking-wider flex items-center justify-center"
-            >
-              Novo Lançamento
-            </NavLink>
           </div>
         </header>
 
@@ -88,8 +81,8 @@ function MenuLink({ to, children, icon, end, disabled }: { to: string, children:
   }
 
   return (
-    <NavLink 
-      to={to} 
+    <NavLink
+      to={to}
       end={end}
       className={({ isActive }) => `
         flex items-center gap-3 px-4 py-3 rounded-xl transition-all text-sm font-bold

@@ -7,6 +7,7 @@ import { Tabs } from '@base-ui/react';
 import { PieChart, Pie, Cell, ResponsiveContainer, Tooltip as RechartsTooltip, Legend } from 'recharts';
 import { financeService, type TransactionFilters } from '../../services/financeService';
 import { type Transaction, type Category } from '../../types/finance';
+import { formatCurrency } from '../../utils/format';
 
 export default function FinancePage() {
   const [transactions, setTransactions] = useState<Transaction[]>([]);
@@ -69,9 +70,7 @@ export default function FinancePage() {
     return Object.values(data);
   }, [transactions, categories]);
 
-  const formatCurrency = (value: number) => {
-    return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(value);
-  };
+
 
   return (
     <div className="p-6 max-w-6xl mx-auto space-y-8 bg-slate-50 min-h-screen font-sans">

@@ -6,19 +6,24 @@ import * as yup from 'yup';
 import { financeService } from '../../services/financeService';
 import { type Category, type TransactionType } from '../../types/finance';
 
+import { formatCurrencyInput, parseCurrencyString } from '../../utils/format';
+
 const schema = yup.object({
   description: yup.string().required('Descrição é obrigatória'),
-  amount: yup.number()
-    .transform((value) => (isNaN(value) ? undefined : value))
+  amount: yup.string()
     .required('Valor é obrigatório')
-    .positive('O valor deve ser maior que zero'),
+    .test('positive-number', 'O valor deve ser maior que zero', (value) => {
+      if (!value) return false;
+      const parsed = parseCurrencyString(value);
+      return parsed > 0;
+    }),
   type: yup.string().oneOf(['income', 'expense']).required(),
   categoryId: yup.string().required('Selecione uma categoria'),
 }).required();
 
 interface TransactionFormData {
   description: string;
-  amount: number;
+  amount: string;
   type: TransactionType;
   categoryId: string;
 }
@@ -37,6 +42,7 @@ export default function NewTransactionPage() {
     resolver: yupResolver(schema) as any,
     defaultValues: {
       description: '',
+      amount: '',
       type: 'income',
       categoryId: '',
     },
@@ -54,7 +60,7 @@ export default function NewTransactionPage() {
     try {
       await financeService.addTransaction({
         ...data,
-        amount: Number(data.amount),
+        amount: parseCurrencyString(data.amount),
       });
       navigate('/finance');
     } catch (error) {
@@ -113,9 +119,13 @@ export default function NewTransactionPage() {
             <div className="space-y-2">
               <label className="text-xs font-black text-purple-900 uppercase tracking-widest">Valor Bruto (R$)</label>
               <input
-                type="number"
-                step="0.01"
-                {...register('amount')}
+                type="text"
+                {...register('amount', {
+                  onChange: (e) => {
+                    const formatted = formatCurrencyInput(e.target.value);
+                    e.target.value = formatted;
+                  }
+                })}
                 className={`w-full px-4 py-4 bg-slate-50 border rounded-2xl focus:outline-none focus:ring-4 focus:ring-purple-500/10 focus:border-purple-500 transition-all text-lg font-black tabular-nums ${errors.amount ? 'border-rose-500' : 'border-slate-200'}`}
                 placeholder="0,00"
               />

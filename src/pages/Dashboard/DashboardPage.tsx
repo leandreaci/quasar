@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { financeService } from '../../services/financeService';
 import { type Transaction } from '../../types/finance';
+import { formatCurrency } from '../../utils/format';
 
 export default function DashboardPage() {
   const [balance, setBalance] = useState({ incomes: 0, expenses: 0, total: 0 });
@@ -18,9 +19,7 @@ export default function DashboardPage() {
     fetchData();
   }, []);
 
-  const formatCurrency = (value: number) => {
-    return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(value);
-  };
+
 
   return (
     <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-700">

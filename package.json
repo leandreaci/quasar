@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "@base-ui/react": "^1.4.1",
+    "@fortawesome/fontawesome-free": "^7.3.0",
     "@hookform/resolvers": "^5.2.2",
     "@react-router/node": "7.15.0",
     "@react-router/serve": "7.15.0",
@@ -19,6 +20,7 @@
     "react": "^19.2.6",
     "react-dom": "^19.2.6",
     "react-hook-form": "^7.75.0",
+    "react-is": "^19.2.7",
     "react-router": "7.15.0",
     "recharts": "^3.8.1",
     "yup": "^1.7.1"

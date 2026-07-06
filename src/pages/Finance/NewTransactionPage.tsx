@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router';
-import { useForm } from 'react-hook-form';
+import { useForm, useWatch } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as yup from 'yup';
 import { financeService } from '../../services/financeService';
@@ -31,8 +31,7 @@ export default function NewTransactionPage() {
   const {
     register,
     handleSubmit,
-    setValue,
-    watch,
+    control,
     formState: { errors },
   } = useForm<TransactionFormData>({
     resolver: yupResolver(schema) as any,
@@ -43,8 +42,8 @@ export default function NewTransactionPage() {
     },
   });
 
-  const selectedType = watch('type');
-  const selectedCategoryId = watch('categoryId');
+  const selectedType = useWatch({ name: 'type', control }) ?? 'income';
+  const selectedCategoryId = useWatch({ name: 'categoryId', control }) ?? '';
 
   useEffect(() => {
     financeService.getCategories().then(setCategories);
@@ -68,7 +67,7 @@ export default function NewTransactionPage() {
   return (
     <div className="max-w-2xl mx-auto animate-in fade-in slide-in-from-bottom-4 duration-500">
       <div className="flex items-center gap-4 mb-8">
-        <button 
+        <button
           onClick={() => navigate(-1)}
           className="h-10 w-10 flex items-center justify-center rounded-xl bg-white border border-slate-200 text-slate-400 hover:text-purple-600 hover:border-purple-200 transition-all shadow-sm"
         >
@@ -86,28 +85,35 @@ export default function NewTransactionPage() {
             <div className="space-y-2">
               <label className="text-xs font-black text-purple-900 uppercase tracking-widest">Tipo de Fluxo</label>
               <div className="grid grid-cols-2 gap-2 p-1 bg-slate-50 rounded-2xl border border-slate-100">
-                <button
-                  type="button"
-                  onClick={() => setValue('type', 'income', { shouldValidate: true })}
-                  className={`py-3 rounded-xl text-xs font-black transition-all ${selectedType === 'income' ? 'bg-white text-emerald-600 shadow-sm' : 'text-slate-400 hover:text-slate-600'}`}
+                <label
+                  className={`py-3 rounded-xl text-xs font-black transition-all text-center cursor-pointer flex items-center justify-center ${selectedType === 'income' ? 'bg-white text-emerald-600 shadow-sm' : 'text-slate-400 hover:text-slate-600'}`}
                 >
+                  <input
+                    type="radio"
+                    value="income"
+                    {...register('type')}
+                    className={"sr-only"}
+                  />
                   ENTRADA
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setValue('type', 'expense', { shouldValidate: true })}
-                  className={`py-3 rounded-xl text-xs font-black transition-all ${selectedType === 'expense' ? 'bg-white text-rose-600 shadow-sm' : 'text-slate-400 hover:text-slate-600'}`}
+                </label>
+                <label
+                  className={`py-3 rounded-xl text-xs font-black transition-all text-center cursor-pointer flex items-center justify-center ${selectedType === 'expense' ? 'bg-white text-rose-600 shadow-sm' : 'text-slate-400 hover:text-slate-600'}`}
                 >
+                  <input
+                    type="radio"
+                    value="expense"
+                    className={"sr-only"}
+                    {...register('type')}
+                  />
                   SAÍDA
-                </button>
+                </label>
               </div>
-              <input type="hidden" {...register('type')} />
             </div>
 
             <div className="space-y-2">
               <label className="text-xs font-black text-purple-900 uppercase tracking-widest">Valor Bruto (R$)</label>
-              <input 
-                type="number" 
+              <input
+                type="number"
                 step="0.01"
                 {...register('amount')}
                 className={`w-full px-4 py-4 bg-slate-50 border rounded-2xl focus:outline-none focus:ring-4 focus:ring-purple-500/10 focus:border-purple-500 transition-all text-lg font-black tabular-nums ${errors.amount ? 'border-rose-500' : 'border-slate-200'}`}
@@ -119,8 +125,8 @@ export default function NewTransactionPage() {
 
           <div className="space-y-2">
             <label className="text-xs font-black text-purple-900 uppercase tracking-widest">Descrição do Lançamento</label>
-            <input 
-              type="text" 
+            <input
+              type="text"
               {...register('description')}
               className={`w-full px-4 py-4 bg-slate-50 border rounded-2xl focus:outline-none focus:ring-4 focus:ring-purple-500/10 focus:border-purple-500 transition-all text-sm font-bold ${errors.description ? 'border-rose-500' : 'border-slate-200'}`}
               placeholder="Ex: Venda de 4x Sheoldred, the Apocalypse"
@@ -132,21 +138,24 @@ export default function NewTransactionPage() {
             <label className="text-xs font-black text-purple-900 uppercase tracking-widest">Categoria</label>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
               {categories.map(c => (
-                <button
+                <label
                   key={c.id}
-                  type="button"
-                  onClick={() => setValue('categoryId', c.id, { shouldValidate: true })}
-                  className={`p-4 rounded-2xl border-2 transition-all text-left flex flex-col gap-2 ${selectedCategoryId === c.id ? 'border-purple-600 bg-purple-50/50' : 'border-slate-100 bg-white hover:border-purple-200'} ${errors.categoryId ? 'border-rose-200 bg-rose-50/20' : ''}`}
+                  className={`p-4 rounded-2xl border-2 transition-all text-left flex flex-col gap-2 cursor-pointer ${selectedCategoryId === c.id ? 'border-purple-600 bg-purple-50/50' : 'border-slate-100 bg-white hover:border-purple-200'} ${errors.categoryId ? 'border-rose-200 bg-rose-50/20' : ''}`}
                 >
+                  <input
+                    type="radio"
+                    value={c.id}
+                    {...register('categoryId')}
+                    className="sr-only"
+                  />
                   <div className="h-3 w-3 rounded-full" style={{ backgroundColor: c.color }} />
                   <span className={`text-[10px] font-black uppercase tracking-tight ${selectedCategoryId === c.id ? 'text-purple-900' : 'text-slate-500'}`}>
                     {c.name}
                   </span>
-                </button>
+                </label>
               ))}
             </div>
             {errors.categoryId && <p className="text-[10px] text-rose-500 font-bold uppercase">{errors.categoryId.message}</p>}
-            <input type="hidden" {...register('categoryId')} />
           </div>
 
           <div className="pt-6 border-t border-slate-100 flex gap-4">

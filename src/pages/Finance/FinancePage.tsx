@@ -29,7 +29,7 @@ export default function FinancePage() {
     }
   };
 
-  const { register, watch, reset: resetFilters } = useForm<TransactionFilters>({
+  const { register, handleSubmit, reset: resetFilters } = useForm<TransactionFilters>({
     defaultValues: {
       type: 'all',
       startDate: '',
@@ -37,17 +37,38 @@ export default function FinancePage() {
     }
   });
 
-  const filters = watch();
-
   const fetchData = async () => {
     const [t, b, c] = await Promise.all([
-      financeService.getTransactions(filters),
+      financeService.getTransactions(),
       financeService.getBalance(),
       financeService.getCategories()
     ]);
     setTransactions(t);
     setBalance(b);
     setCategories(c);
+  };
+
+  const onApplyFilters = async (data: TransactionFilters) => {
+    try {
+      const t = await financeService.getTransactions(data);
+      setTransactions(t);
+    } catch (error) {
+      console.error('Error applying filters:', error);
+    }
+  };
+
+  const handleClearFilters = async () => {
+    resetFilters();
+    try {
+      const t = await financeService.getTransactions({
+        type: 'all',
+        startDate: '',
+        endDate: ''
+      });
+      setTransactions(t);
+    } catch (error) {
+      console.error('Error clearing filters:', error);
+    }
   };
 
   useEffect(() => {
@@ -125,12 +146,15 @@ export default function FinancePage() {
 
               <Tabs.Panel value="history" className="p-0">
                 {/* Filter Bar */}
-                <div className="p-4 bg-purple-50/10 border-b border-slate-100 grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <form 
+                  onSubmit={handleSubmit(onApplyFilters)}
+                  className="p-4 bg-purple-50/10 border-b border-slate-100 grid grid-cols-1 sm:grid-cols-4 items-end gap-4"
+                >
                   <div className="space-y-1.5">
                     <label className="text-[10px] font-black text-purple-400 uppercase tracking-widest">Tipo</label>
                     <select
                       {...register('type')}
-                      className="w-full text-sm px-3 py-2 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500/20 focus:border-purple-300 transition-all"
+                      className="w-full text-sm px-3 py-2 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500/20 focus:border-purple-300 transition-all h-10"
                     >
                       <option value="all">Todos os Lançamentos</option>
                       <option value="income">Entradas</option>
@@ -142,7 +166,9 @@ export default function FinancePage() {
                     <input
                       type="date"
                       {...register('startDate')}
-                      className="w-full text-sm px-3 py-2 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500/20 focus:border-purple-300 transition-all"
+                      onKeyDown={(e) => e.preventDefault()}
+                      onClick={(e) => e.currentTarget.showPicker?.()}
+                      className="w-full text-sm px-3 py-2 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500/20 focus:border-purple-300 transition-all cursor-pointer h-10"
                     />
                   </div>
                   <div className="space-y-1.5">
@@ -150,10 +176,29 @@ export default function FinancePage() {
                     <input
                       type="date"
                       {...register('endDate')}
-                      className="w-full text-sm px-3 py-2 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500/20 focus:border-purple-300 transition-all"
+                      onKeyDown={(e) => e.preventDefault()}
+                      onClick={(e) => e.currentTarget.showPicker?.()}
+                      className="w-full text-sm px-3 py-2 bg-white border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500/20 focus:border-purple-300 transition-all cursor-pointer h-10"
                     />
                   </div>
-                </div>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="submit"
+                      className="flex-1 bg-purple-600 hover:bg-purple-700 text-white font-black rounded-xl transition-all shadow-md shadow-purple-100 text-xs uppercase tracking-wider h-10 cursor-pointer flex items-center justify-center gap-1.5"
+                    >
+                      <i className="fa-solid fa-filter"></i>
+                      Filtrar
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleClearFilters}
+                      className="bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold px-3.5 rounded-xl transition-all text-xs h-10 cursor-pointer flex items-center justify-center"
+                      title="Limpar filtros"
+                    >
+                      <i className="fa-solid fa-rotate-left"></i>
+                    </button>
+                  </div>
+                </form>
 
                 <div className="divide-y divide-slate-100 max-h-[500px] overflow-y-auto">
                   {transactions.length === 0 ? (
@@ -163,7 +208,7 @@ export default function FinancePage() {
                       </div>
                       <p className="text-slate-400 text-sm font-medium">Nenhuma transação encontrada.</p>
                       <button
-                        onClick={() => resetFilters()}
+                        onClick={handleClearFilters}
                         className="mt-3 text-purple-600 text-xs font-bold hover:text-purple-700 transition-colors"
                       >
                         Limpar todos os filtros

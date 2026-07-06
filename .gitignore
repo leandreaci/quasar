@@ -12,7 +12,7 @@ dist
 dist-ssr
 *.local
 
-build/*
+
 
 # Editor directories and files
 .vscode/*
@@ -27,3 +27,6 @@ build/*
 
 
 GEMINI.md
+build/
+/build/
+/build/*

@@ -35,7 +35,7 @@ export default function FinancePage() {
 
   useEffect(() => {
     fetchData();
-  }, [filters]);
+  }, []);
 
   const chartData = useMemo(() => {
     const data: Record<string, { name: string, value: number, color: string }> = {};

@@ -10,8 +10,8 @@ export interface TransactionFilters {
 
 export const financeService = {
   async getTransactions(filters?: TransactionFilters): Promise<Transaction[]> {
-    let url = `${BASE_URL}/transactions?_sort=date&_order=desc`;
-    
+    let url = `${BASE_URL}/transactions?_sort=date`;
+
     // Note: json-server filters might need specific query params
     // For simplicity, we can fetch all and filter in memory if params are complex,
     // or use json-server's native filtering like ?type=income
@@ -61,7 +61,7 @@ export const financeService = {
     const expenses = transactions
       .filter(t => t.type === 'expense')
       .reduce((acc, t) => acc + t.amount, 0);
-    
+
     return {
       incomes,
       expenses,

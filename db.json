@@ -15,13 +15,42 @@
       "type": "expense",
       "categoryId": "3",
       "date": "2026-05-13T11:00:00.000Z"
+    },
+    {
+      "categoryId": "3",
+      "type": "expense",
+      "amount": 2343,
+      "description": "teste",
+      "date": "2026-07-06T19:31:52.296Z",
+      "id": "L_S_0s8-3cI"
     }
   ],
   "categories": [
-    { "id": "1", "name": "Venda de Cartas", "color": "#10b981" },
-    { "id": "2", "name": "Inscrição Torneio", "color": "#3b82f6" },
-    { "id": "3", "name": "Aluguel / Luz", "color": "#ef4444" },
-    { "id": "4", "name": "Compra de Estoque", "color": "#f59e0b" },
-    { "id": "5", "name": "Outros", "color": "#6b7280" }
-  ]
+    {
+      "id": "1",
+      "name": "Venda de Cartas",
+      "color": "#10b981"
+    },
+    {
+      "id": "2",
+      "name": "Inscrição Torneio",
+      "color": "#3b82f6"
+    },
+    {
+      "id": "3",
+      "name": "Aluguel / Luz",
+      "color": "#ef4444"
+    },
+    {
+      "id": "4",
+      "name": "Compra de Estoque",
+      "color": "#f59e0b"
+    },
+    {
+      "id": "5",
+      "name": "Outros",
+      "color": "#6b7280"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }

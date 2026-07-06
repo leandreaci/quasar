@@ -53,6 +53,15 @@ export const financeService = {
     return response.json();
   },
 
+  async addCategory(category: Omit<Category, 'id'>): Promise<Category> {
+    const response = await fetch(`${BASE_URL}/categories`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(category)
+    });
+    return response.json();
+  },
+
   async getBalance() {
     const transactions = await this.getTransactions();
     const incomes = transactions

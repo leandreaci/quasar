@@ -4,6 +4,7 @@ export default [
   layout("components/AdminLayout.tsx", [
     index("pages/Dashboard/DashboardPage.tsx"),
     route("finance", "pages/Finance/FinancePage.tsx"),
+    route("finance/categories", "pages/Finance/CategoriesPage.tsx"),
     route("finance/new", "pages/Finance/NewTransactionPage.tsx")
   ]),
 ] satisfies RouteConfig;

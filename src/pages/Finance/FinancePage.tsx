@@ -66,6 +66,12 @@ export default function FinancePage() {
         </div>
         <div className="flex items-center gap-4">
           <NavLink
+            to="/finance/categories"
+            className="bg-purple-50 hover:bg-purple-100 text-purple-700 text-xs font-black px-4 py-2 rounded-lg transition-all border border-purple-200 uppercase tracking-wider flex items-center justify-center h-10"
+          >
+            Categorias
+          </NavLink>
+          <NavLink
             to="/finance/new"
             className="bg-purple-600 hover:bg-purple-700 text-white text-xs font-black px-4 py-2 rounded-lg transition-all shadow-lg shadow-purple-100 uppercase tracking-wider flex items-center justify-center h-10"
           >

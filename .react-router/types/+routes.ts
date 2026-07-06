@@ -17,6 +17,9 @@ type Pages = {
   "/finance": {
     params: {};
   };
+  "/finance/categories": {
+    params: {};
+  };
   "/finance/new": {
     params: {};
   };
@@ -25,11 +28,11 @@ type Pages = {
 type RouteFiles = {
   "root.tsx": {
     id: "root";
-    page: "/" | "/finance" | "/finance/new";
+    page: "/" | "/finance" | "/finance/categories" | "/finance/new";
   };
   "components/AdminLayout.tsx": {
     id: "components/AdminLayout";
-    page: "/" | "/finance" | "/finance/new";
+    page: "/" | "/finance" | "/finance/categories" | "/finance/new";
   };
   "pages/Dashboard/DashboardPage.tsx": {
     id: "pages/Dashboard/DashboardPage";
@@ -38,6 +41,10 @@ type RouteFiles = {
   "pages/Finance/FinancePage.tsx": {
     id: "pages/Finance/FinancePage";
     page: "/finance";
+  };
+  "pages/Finance/CategoriesPage.tsx": {
+    id: "pages/Finance/CategoriesPage";
+    page: "/finance/categories";
   };
   "pages/Finance/NewTransactionPage.tsx": {
     id: "pages/Finance/NewTransactionPage";
@@ -50,5 +57,6 @@ type RouteModules = {
   "components/AdminLayout": typeof import("./src/components/AdminLayout.tsx");
   "pages/Dashboard/DashboardPage": typeof import("./src/pages/Dashboard/DashboardPage.tsx");
   "pages/Finance/FinancePage": typeof import("./src/pages/Finance/FinancePage.tsx");
+  "pages/Finance/CategoriesPage": typeof import("./src/pages/Finance/CategoriesPage.tsx");
   "pages/Finance/NewTransactionPage": typeof import("./src/pages/Finance/NewTransactionPage.tsx");
 };

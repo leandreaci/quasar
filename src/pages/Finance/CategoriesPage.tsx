@@ -32,6 +32,7 @@ export default function CategoriesPage() {
   const navigate = useNavigate();
   const [categories, setCategories] = useState<Category[]>([]);
   const [loading, setLoading] = useState(false);
+  const [editingCategory, setEditingCategory] = useState<Category | null>(null);
 
   const {
     register,
@@ -66,7 +67,12 @@ export default function CategoriesPage() {
   const onSubmit = async (data: CategoryFormData) => {
     setLoading(true);
     try {
-      await financeService.addCategory(data);
+      if (editingCategory) {
+        await financeService.updateCategory(editingCategory.id, data);
+        setEditingCategory(null);
+      } else {
+        await financeService.addCategory(data);
+      }
       reset({ name: '', color: '#9333ea' });
       await fetchCategories();
     } catch (error) {
@@ -74,6 +80,16 @@ export default function CategoriesPage() {
     } finally {
       setLoading(false);
     }
+  };
+
+  const startEdit = (category: Category) => {
+    setEditingCategory(category);
+    reset({ name: category.name, color: category.color });
+  };
+
+  const cancelEdit = () => {
+    setEditingCategory(null);
+    reset({ name: '', color: '#9333ea' });
   };
 
   return (
@@ -96,8 +112,14 @@ export default function CategoriesPage() {
         {/* Registration Form */}
         <div className="md:col-span-1 bg-white p-6 rounded-3xl border border-slate-200 shadow-xl shadow-purple-900/5 h-fit space-y-6">
           <div>
-            <h3 className="text-sm font-black text-purple-950 uppercase tracking-wider mb-1">Nova Categoria</h3>
-            <p className="text-slate-400 text-xs font-medium">Cadastre um novo grupo para classificar seus lançamentos.</p>
+            <h3 className="text-sm font-black text-purple-950 uppercase tracking-wider mb-1">
+              {editingCategory ? 'Editar Categoria' : 'Nova Categoria'}
+            </h3>
+            <p className="text-slate-400 text-xs font-medium">
+              {editingCategory 
+                ? 'Altere o nome ou a cor da categoria selecionada.' 
+                : 'Cadastre um novo grupo para classificar seus lançamentos.'}
+            </p>
           </div>
 
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
@@ -154,8 +176,18 @@ export default function CategoriesPage() {
               disabled={loading}
               className="w-full bg-purple-600 hover:bg-purple-700 disabled:opacity-50 text-white font-black py-3.5 rounded-xl transition-all shadow-xl shadow-purple-100 active:scale-[0.98] text-xs uppercase tracking-widest mt-4 cursor-pointer"
             >
-              {loading ? 'Cadastrando...' : 'Cadastrar Categoria'}
+              {loading ? 'Salvando...' : editingCategory ? 'Salvar Alterações' : 'Cadastrar Categoria'}
             </button>
+
+            {editingCategory && (
+              <button
+                type="button"
+                onClick={cancelEdit}
+                className="w-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold py-3.5 rounded-xl transition-all text-xs uppercase tracking-widest mt-2 cursor-pointer text-center"
+              >
+                Cancelar Edição
+              </button>
+            )}
           </form>
         </div>
 
@@ -186,9 +218,18 @@ export default function CategoriesPage() {
                         {c.name}
                       </span>
                     </div>
-                    <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest bg-slate-50 px-2.5 py-1 rounded-full group-hover:bg-purple-50 group-hover:text-purple-700 transition-all">
-                      ID: {c.id}
-                    </span>
+                    <div className="flex items-center gap-3">
+                      <button
+                        onClick={() => startEdit(c)}
+                        className="h-8 w-8 flex items-center justify-center rounded-lg bg-purple-50 hover:bg-purple-100 text-purple-700 hover:scale-105 transition-all cursor-pointer border border-purple-100"
+                        title="Editar Categoria"
+                      >
+                        ✏️
+                      </button>
+                      <span className="text-[10px] font-black text-slate-400 uppercase tracking-widest bg-slate-50 px-2.5 py-1 rounded-full group-hover:bg-purple-50 group-hover:text-purple-700 transition-all">
+                        ID: {c.id}
+                      </span>
+                    </div>
                   </div>
                 ))
               )}

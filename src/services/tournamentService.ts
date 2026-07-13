@@ -1,6 +1,6 @@
 import { type Tournament, type Player, type Round, type Pairing } from '../types/tournament';
 
-const BASE_URL = 'http://localhost:3001';
+const BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:3001';
 
 export const getTableSizes = (numPlayers: number): number[] => {
   if (numPlayers < 3) return [numPlayers];

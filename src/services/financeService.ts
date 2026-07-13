@@ -1,6 +1,6 @@
 import type { Transaction, Category } from '../types/finance';
 
-const BASE_URL = 'http://localhost:3001';
+const BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:3001';
 
 export interface TransactionFilters {
   startDate?: string;
@@ -10,7 +10,7 @@ export interface TransactionFilters {
 
 export const financeService = {
   async getTransactions(filters?: TransactionFilters): Promise<Transaction[]> {
-    let url = `${BASE_URL}/transactions?_sort=date`;
+    let url = `${BASE_URL}/transaction?_sort=date`;
 
     // Note: json-server filters might need specific query params
     // For simplicity, we can fetch all and filter in memory if params are complex,
@@ -49,12 +49,12 @@ export const financeService = {
   },
 
   async getCategories(): Promise<Category[]> {
-    const response = await fetch(`${BASE_URL}/categories`);
+    const response = await fetch(`${BASE_URL}/transaction/category`);
     return response.json();
   },
 
   async addCategory(category: Omit<Category, 'id'>): Promise<Category> {
-    const response = await fetch(`${BASE_URL}/categories`, {
+    const response = await fetch(`${BASE_URL}/transaction/category`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(category)

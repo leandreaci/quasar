@@ -119,7 +119,7 @@ export default function LoginPage() {
       {/* Form Side */}
       <div className="w-full md:w-1/2 lg:w-2/5 flex flex-col justify-center items-center px-6 sm:px-12 lg:px-16 py-12 bg-slate-900 border-l border-slate-800 relative">
         <div className="w-full max-w-md space-y-8 z-10">
-          
+
           {/* Logo for mobile only */}
           <div className="flex md:hidden items-center justify-center gap-3 mb-8">
             <div className="h-10 w-10 bg-white rounded-xl overflow-hidden flex items-center justify-center shadow-lg">
@@ -147,7 +147,7 @@ export default function LoginPage() {
 
           {/* Form */}
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-6" noValidate>
-            
+
             {/* Error Message Card */}
             {errorMessage && (
               <div className="p-4 bg-red-950/50 border border-red-500/30 rounded-xl flex items-start gap-3 text-red-200 text-xs animate-in fade-in slide-in-from-top-2 duration-300">
@@ -196,8 +196,8 @@ export default function LoginPage() {
                 <label htmlFor="current-password" className="block text-xs font-bold text-slate-300 uppercase tracking-wider">
                   Senha
                 </label>
-                <a 
-                  href="#forgot" 
+                <a
+                  href="#forgot"
                   onClick={(e) => {
                     e.preventDefault();
                     alert('Por favor, entre em contato com o suporte da TI ou do financeiro para redefinir sua senha.');
@@ -275,16 +275,6 @@ export default function LoginPage() {
                 )}
               </span>
             </button>
-
-            {/* Mock Credentials Help */}
-            <div className="pt-2 p-3 bg-slate-950/30 rounded-xl border border-slate-800/40 text-center">
-              <p className="text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">Acesso de Demonstração</p>
-              <p className="text-[11px] text-slate-400">
-                E-mail: <code className="text-cyan-400 font-mono select-all">leandro@voidstore.com</code> <br />
-                Senha: <code className="text-cyan-400 font-mono select-all">quasar123</code>
-              </p>
-            </div>
-
           </form>
         </div>
 
@@ -294,7 +284,7 @@ export default function LoginPage() {
 
         {/* Footer info */}
         <div className="absolute bottom-6 text-center text-slate-500 text-[10px]">
-          <p>© {new Date().getFullYear()} Quasar Void Store. Todos os direitos reservados.</p>
+          <p>© {new Date().getFullYear()} Quasar - Void Universe. Todos os direitos reservados.</p>
         </div>
       </div>
     </div>

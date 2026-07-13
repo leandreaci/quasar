@@ -11,7 +11,6 @@ const MOCK_USER: User = {
 };
 
 export const authService = {
-  // Simulates a network login request
   async login(email: string, password: string): Promise<User> {
     return new Promise((resolve, reject) => {
       setTimeout(() => {

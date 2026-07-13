@@ -39,6 +39,14 @@
       "categoryId": "5",
       "date": "2026-07-06T20:01:30.549Z",
       "id": "mGhHq0EasQI"
+    },
+    {
+      "description": "teste",
+      "amount": 123.33,
+      "type": "income",
+      "categoryId": "5",
+      "date": "2026-07-13T12:25:58.624Z",
+      "id": "7grMYzdSRKs"
     }
   ],
   "categories": [
@@ -71,6 +79,513 @@
       "name": "Investimento",
       "color": "#059669",
       "id": "6"
+    }
+  ],
+  "tournaments": [
+    {
+      "name": "teste",
+      "format": "cEDH",
+      "type": "swiss",
+      "date": "06/07/2026",
+      "id": "bw0oRww8Ob4",
+      "status": "active",
+      "currentRound": 2,
+      "players": [
+        {
+          "id": "rvjvclzo5",
+          "name": "leandro",
+          "points": 6,
+          "wins": 2,
+          "losses": 0,
+          "draws": 0,
+          "byes": 1,
+          "opponentsPlayed": [],
+          "dropped": false
+        },
+        {
+          "id": "e4x86jhe0",
+          "name": "alexandre",
+          "points": 3,
+          "wins": 1,
+          "losses": 0,
+          "draws": 0,
+          "byes": 1,
+          "opponentsPlayed": [],
+          "dropped": false
+        }
+      ],
+      "rounds": [
+        {
+          "roundNumber": 1,
+          "pairings": [
+            {
+              "table": 0,
+              "players": [
+                "e4x86jhe0"
+              ],
+              "winner": "e4x86jhe0",
+              "isBye": true,
+              "reported": true
+            },
+            {
+              "table": 1,
+              "players": [
+                "rvjvclzo5"
+              ],
+              "reported": true,
+              "winner": "rvjvclzo5",
+              "isDraw": false
+            }
+          ],
+          "status": "completed"
+        },
+        {
+          "roundNumber": 2,
+          "pairings": [
+            {
+              "table": 0,
+              "players": [
+                "rvjvclzo5"
+              ],
+              "winner": "rvjvclzo5",
+              "isBye": true,
+              "reported": true
+            },
+            {
+              "table": 1,
+              "players": [
+                "e4x86jhe0"
+              ],
+              "reported": false
+            }
+          ],
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "cEDH Night",
+      "format": "cEDH",
+      "type": "swiss",
+      "date": "06/07/2026",
+      "id": "z0mpXLSfR2A",
+      "status": "finished",
+      "currentRound": 3,
+      "players": [
+        {
+          "id": "sptm4rnis",
+          "name": "Leandro",
+          "points": 3,
+          "wins": 1,
+          "losses": 1,
+          "draws": 0,
+          "byes": 0,
+          "opponentsPlayed": [
+            "ikzz2f3oa",
+            "f74l6aj89",
+            "warrkrshw",
+            "3fsvhkndz",
+            "su1y919e8"
+          ],
+          "dropped": false
+        },
+        {
+          "id": "ikzz2f3oa",
+          "name": "Alexandre",
+          "points": 0,
+          "wins": 0,
+          "losses": 2,
+          "draws": 0,
+          "byes": 0,
+          "opponentsPlayed": [
+            "sptm4rnis",
+            "f74l6aj89",
+            "warrkrshw",
+            "3fsvhkndz",
+            "su1y919e8"
+          ],
+          "dropped": false
+        },
+        {
+          "id": "f74l6aj89",
+          "name": "Sabrina",
+          "points": 3,
+          "wins": 1,
+          "losses": 1,
+          "draws": 0,
+          "byes": 0,
+          "opponentsPlayed": [
+            "sptm4rnis",
+            "ikzz2f3oa",
+            "warrkrshw",
+            "mwrlvnqye",
+            "nl8ufm39p"
+          ],
+          "dropped": false
+        },
+        {
+          "id": "warrkrshw",
+          "name": "Bruno",
+          "points": 0,
+          "wins": 0,
+          "losses": 2,
+          "draws": 0,
+          "byes": 0,
+          "opponentsPlayed": [
+            "sptm4rnis",
+            "ikzz2f3oa",
+            "f74l6aj89",
+            "mwrlvnqye",
+            "nl8ufm39p"
+          ],
+          "dropped": false
+        },
+        {
+          "id": "3fsvhkndz",
+          "name": "Eric",
+          "points": 6,
+          "wins": 2,
+          "losses": 0,
+          "draws": 0,
+          "byes": 0,
+          "opponentsPlayed": [
+            "su1y919e8",
+            "mwrlvnqye",
+            "nl8ufm39p",
+            "sptm4rnis",
+            "ikzz2f3oa"
+          ],
+          "dropped": false
+        },
+        {
+          "id": "su1y919e8",
+          "name": "P4",
+          "points": 0,
+          "wins": 0,
+          "losses": 2,
+          "draws": 0,
+          "byes": 0,
+          "opponentsPlayed": [
+            "3fsvhkndz",
+            "mwrlvnqye",
+            "nl8ufm39p",
+            "sptm4rnis",
+            "ikzz2f3oa"
+          ],
+          "dropped": false
+        },
+        {
+          "id": "mwrlvnqye",
+          "name": "p5",
+          "points": 0,
+          "wins": 0,
+          "losses": 2,
+          "draws": 0,
+          "byes": 0,
+          "opponentsPlayed": [
+            "3fsvhkndz",
+            "su1y919e8",
+            "nl8ufm39p",
+            "f74l6aj89",
+            "warrkrshw"
+          ],
+          "dropped": false
+        },
+        {
+          "id": "nl8ufm39p",
+          "name": "p8",
+          "points": 0,
+          "wins": 0,
+          "losses": 2,
+          "draws": 0,
+          "byes": 0,
+          "opponentsPlayed": [
+            "3fsvhkndz",
+            "su1y919e8",
+            "mwrlvnqye",
+            "f74l6aj89",
+            "warrkrshw"
+          ],
+          "dropped": false
+        }
+      ],
+      "rounds": [
+        {
+          "roundNumber": 1,
+          "pairings": [
+            {
+              "table": 1,
+              "players": [
+                "sptm4rnis",
+                "ikzz2f3oa",
+                "f74l6aj89",
+                "warrkrshw"
+              ],
+              "reported": true,
+              "winner": "sptm4rnis",
+              "isDraw": false
+            },
+            {
+              "table": 2,
+              "players": [
+                "3fsvhkndz",
+                "su1y919e8",
+                "mwrlvnqye",
+                "nl8ufm39p"
+              ],
+              "reported": true,
+              "winner": "3fsvhkndz",
+              "isDraw": false
+            }
+          ],
+          "status": "completed"
+        },
+        {
+          "roundNumber": 2,
+          "pairings": [
+            {
+              "table": 1,
+              "players": [
+                "sptm4rnis",
+                "3fsvhkndz",
+                "ikzz2f3oa",
+                "su1y919e8"
+              ],
+              "reported": true,
+              "winner": "3fsvhkndz",
+              "isDraw": false
+            },
+            {
+              "table": 2,
+              "players": [
+                "f74l6aj89",
+                "mwrlvnqye",
+                "warrkrshw",
+                "nl8ufm39p"
+              ],
+              "reported": true,
+              "winner": "f74l6aj89",
+              "isDraw": false
+            }
+          ],
+          "status": "completed"
+        },
+        {
+          "roundNumber": 3,
+          "pairings": [
+            {
+              "table": 1,
+              "players": [
+                "3fsvhkndz",
+                "f74l6aj89",
+                "warrkrshw",
+                "su1y919e8"
+              ],
+              "reported": false
+            },
+            {
+              "table": 2,
+              "players": [
+                "sptm4rnis",
+                "mwrlvnqye",
+                "ikzz2f3oa",
+                "nl8ufm39p"
+              ],
+              "reported": false
+            }
+          ],
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "name": "Teste 2",
+      "format": "cEDH",
+      "type": "swiss",
+      "date": "06/07/2026",
+      "id": "iZkgc9J2UOU",
+      "status": "finished",
+      "currentRound": 2,
+      "players": [
+        {
+          "id": "59b2f9p4m",
+          "name": "p1",
+          "points": 3,
+          "wins": 1,
+          "losses": 0,
+          "draws": 0,
+          "byes": 0,
+          "opponentsPlayed": [
+            "s4191vbco",
+            "bi2fl2pt4",
+            "57xodext6"
+          ],
+          "dropped": false
+        },
+        {
+          "id": "s4191vbco",
+          "name": "p2",
+          "points": 0,
+          "wins": 0,
+          "losses": 1,
+          "draws": 0,
+          "byes": 0,
+          "opponentsPlayed": [
+            "59b2f9p4m",
+            "bi2fl2pt4",
+            "57xodext6"
+          ],
+          "dropped": false
+        },
+        {
+          "id": "bi2fl2pt4",
+          "name": "p3",
+          "points": 0,
+          "wins": 0,
+          "losses": 1,
+          "draws": 0,
+          "byes": 0,
+          "opponentsPlayed": [
+            "59b2f9p4m",
+            "s4191vbco",
+            "57xodext6"
+          ],
+          "dropped": false
+        },
+        {
+          "id": "57xodext6",
+          "name": "p4",
+          "points": 0,
+          "wins": 0,
+          "losses": 1,
+          "draws": 0,
+          "byes": 0,
+          "opponentsPlayed": [
+            "59b2f9p4m",
+            "s4191vbco",
+            "bi2fl2pt4"
+          ],
+          "dropped": false
+        },
+        {
+          "id": "k2f29e793",
+          "name": "p5",
+          "points": 0,
+          "wins": 0,
+          "losses": 1,
+          "draws": 0,
+          "byes": 0,
+          "opponentsPlayed": [
+            "vsobgmvhd",
+            "y5bmutq5p",
+            "4e0byoyng"
+          ],
+          "dropped": false
+        },
+        {
+          "id": "vsobgmvhd",
+          "name": "p6",
+          "points": 0,
+          "wins": 0,
+          "losses": 1,
+          "draws": 0,
+          "byes": 0,
+          "opponentsPlayed": [
+            "k2f29e793",
+            "y5bmutq5p",
+            "4e0byoyng"
+          ],
+          "dropped": false
+        },
+        {
+          "id": "y5bmutq5p",
+          "name": "p7",
+          "points": 3,
+          "wins": 1,
+          "losses": 0,
+          "draws": 0,
+          "byes": 0,
+          "opponentsPlayed": [
+            "k2f29e793",
+            "vsobgmvhd",
+            "4e0byoyng"
+          ],
+          "dropped": false
+        },
+        {
+          "id": "4e0byoyng",
+          "name": "p8",
+          "points": 0,
+          "wins": 0,
+          "losses": 1,
+          "draws": 0,
+          "byes": 0,
+          "opponentsPlayed": [
+            "k2f29e793",
+            "vsobgmvhd",
+            "y5bmutq5p"
+          ],
+          "dropped": false
+        }
+      ],
+      "rounds": [
+        {
+          "roundNumber": 1,
+          "pairings": [
+            {
+              "table": 1,
+              "players": [
+                "59b2f9p4m",
+                "s4191vbco",
+                "bi2fl2pt4",
+                "57xodext6"
+              ],
+              "reported": true,
+              "winner": "59b2f9p4m",
+              "isDraw": false
+            },
+            {
+              "table": 2,
+              "players": [
+                "k2f29e793",
+                "vsobgmvhd",
+                "y5bmutq5p",
+                "4e0byoyng"
+              ],
+              "reported": true,
+              "winner": "y5bmutq5p",
+              "isDraw": false
+            }
+          ],
+          "status": "completed"
+        },
+        {
+          "roundNumber": 2,
+          "pairings": [
+            {
+              "table": 1,
+              "players": [
+                "59b2f9p4m",
+                "y5bmutq5p",
+                "s4191vbco",
+                "k2f29e793"
+              ],
+              "reported": false
+            },
+            {
+              "table": 2,
+              "players": [
+                "bi2fl2pt4",
+                "vsobgmvhd",
+                "57xodext6",
+                "4e0byoyng"
+              ],
+              "reported": false
+            }
+          ],
+          "status": "pending"
+        }
+      ]
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

@@ -1,6 +1,39 @@
-import { NavLink, Outlet } from "react-router";
+import { useState, useEffect } from "react";
+import { NavLink, Outlet, useNavigate } from "react-router";
+import { authService } from "../services/authService";
+import type { User } from "../types/auth";
 
 export default function AdminLayout() {
+  const navigate = useNavigate();
+  const [currentUser, setCurrentUser] = useState<User | null>(null);
+  const [isCheckingAuth, setIsCheckingAuth] = useState(true);
+
+  useEffect(() => {
+    const user = authService.getCurrentUser();
+    if (!user) {
+      navigate("/login", { replace: true });
+    } else {
+      setCurrentUser(user);
+      setIsCheckingAuth(false);
+    }
+  }, [navigate]);
+
+  const handleLogout = () => {
+    authService.logout();
+    navigate("/login", { replace: true });
+  };
+
+  if (isCheckingAuth) {
+    return (
+      <div className="min-h-screen bg-slate-900 flex items-center justify-center">
+        <div className="text-center space-y-4">
+          <i className="fa-solid fa-spinner animate-spin text-4xl text-cyan-500"></i>
+          <p className="text-slate-400 text-xs font-bold tracking-widest uppercase animate-pulse">Verificando sessão...</p>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="flex min-h-screen bg-slate-50 font-sans text-slate-900">
       {/* Sidebar */}
@@ -30,16 +63,23 @@ export default function AdminLayout() {
           <MenuLink to="/clientes" icon={<i className="fa-solid fa-users"></i>} disabled>Clientes</MenuLink>
         </nav>
 
-        <div className="p-4 border-t border-purple-800/50 bg-purple-950/30">
-          <div className="flex items-center gap-3 p-2">
-            <div className="h-8 w-8 rounded-full bg-purple-500/20 border border-purple-400/30 flex items-center justify-center text-xs font-bold">
-              LA
+        <div className="p-4 border-t border-purple-800/50 bg-purple-950/30 flex items-center justify-between gap-2">
+          <div className="flex items-center gap-3 overflow-hidden">
+            <div className="h-8 w-8 rounded-full bg-purple-500/20 border border-purple-400/30 flex items-center justify-center text-xs font-bold shrink-0">
+              {currentUser?.avatar || 'LA'}
             </div>
             <div className="overflow-hidden">
-              <p className="text-xs font-bold text-white truncate">Leandro Andreaci</p>
-              <p className="text-[10px] text-purple-400 truncate">Store Manager</p>
+              <p className="text-xs font-bold text-white truncate">{currentUser?.name || 'Leandro Andreaci'}</p>
+              <p className="text-[10px] text-purple-400 truncate">{currentUser?.role || 'Store Manager'}</p>
             </div>
           </div>
+          <button
+            onClick={handleLogout}
+            className="h-8 w-8 rounded-lg hover:bg-white/10 hover:text-white text-purple-300 transition-colors flex items-center justify-center text-sm cursor-pointer shrink-0"
+            title="Sair"
+          >
+            <i className="fa-solid fa-right-from-bracket"></i>
+          </button>
         </div>
       </aside>
 

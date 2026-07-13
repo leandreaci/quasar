@@ -14,6 +14,9 @@ type Pages = {
   "/": {
     params: {};
   };
+  "/login": {
+    params: {};
+  };
   "/finance": {
     params: {};
   };
@@ -36,7 +39,11 @@ type Pages = {
 type RouteFiles = {
   "root.tsx": {
     id: "root";
-    page: "/" | "/finance" | "/finance/categories" | "/finance/new" | "/torneios" | "/torneios/:id";
+    page: "/" | "/login" | "/finance" | "/finance/categories" | "/finance/new" | "/torneios" | "/torneios/:id";
+  };
+  "pages/Auth/LoginPage.tsx": {
+    id: "pages/Auth/LoginPage";
+    page: "/login";
   };
   "components/AdminLayout.tsx": {
     id: "components/AdminLayout";
@@ -70,6 +77,7 @@ type RouteFiles = {
 
 type RouteModules = {
   "root": typeof import("./src/root.tsx");
+  "pages/Auth/LoginPage": typeof import("./src/pages/Auth/LoginPage.tsx");
   "components/AdminLayout": typeof import("./src/components/AdminLayout.tsx");
   "pages/Dashboard/DashboardPage": typeof import("./src/pages/Dashboard/DashboardPage.tsx");
   "pages/Finance/FinancePage": typeof import("./src/pages/Finance/FinancePage.tsx");

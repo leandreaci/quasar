@@ -1,6 +1,7 @@
 import { type RouteConfig, index, route, layout } from "@react-router/dev/routes";
 
 export default [
+  route("login", "pages/Auth/LoginPage.tsx"),
   layout("components/AdminLayout.tsx", [
     index("pages/Dashboard/DashboardPage.tsx"),
     route("finance", "pages/Finance/FinancePage.tsx"),

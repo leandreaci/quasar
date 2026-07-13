@@ -12,6 +12,8 @@ dist
 dist-ssr
 *.local
 
+#deploy
+.firebase/*.cache
 
 
 # Editor directories and files

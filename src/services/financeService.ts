@@ -1,6 +1,8 @@
+import api from './api';
 import type { Transaction, Category } from '../types/finance';
 
-const BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:3001';
+const TRANSACTIONS_ENDPOINT = '/transaction';
+const CATEGORIES_ENDPOINT = '/transaction/category';
 
 export interface TransactionFilters {
   startDate?: string;
@@ -10,27 +12,38 @@ export interface TransactionFilters {
 
 export const financeService = {
   async getTransactions(filters?: TransactionFilters): Promise<Transaction[]> {
-    let url = `${BASE_URL}/transaction?_sort=date`;
+    let url = `${TRANSACTIONS_ENDPOINT}?_sort=date`;
 
-    // Note: json-server filters might need specific query params
-    // For simplicity, we can fetch all and filter in memory if params are complex,
-    // or use json-server's native filtering like ?type=income
     if (filters?.type && filters.type !== 'all') {
       url += `&type=${filters.type}`;
     }
 
-    const response = await fetch(url);
-    let data: Transaction[] = await response.json();
+    const response = await api.get(url);
+    let data = response.data;
+
+    if (data && !Array.isArray(data)) {
+      const obj = data as Record<string, unknown>;
+      if (Array.isArray(obj.data)) {
+        data = obj.data;
+      } else if (Array.isArray(obj.transactions)) {
+        data = obj.transactions;
+      } else {
+        console.error('getTransactions: response.data is not an array', data);
+        data = [];
+      }
+    } else if (!data) {
+      data = [];
+    }
 
     // Client-side date filtering since json-server date filtering is limited
     if (filters?.startDate) {
-      data = data.filter(t => new Date(t.date) >= new Date(filters.startDate!));
+      data = (data as Transaction[]).filter(t => new Date(t.date) >= new Date(filters.startDate!));
     }
     if (filters?.endDate) {
-      data = data.filter(t => new Date(t.date) <= new Date(filters.endDate!));
+      data = (data as Transaction[]).filter(t => new Date(t.date) <= new Date(filters.endDate!));
     }
 
-    return data;
+    return data as Transaction[];
   },
 
   async addTransaction(transaction: Omit<Transaction, 'id' | 'date'>): Promise<Transaction> {
@@ -39,40 +52,48 @@ export const financeService = {
       date: new Date().toISOString()
     };
 
-    const response = await fetch(`${BASE_URL}/transactions`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(newTransaction)
-    });
-
-    return response.json();
+    const response = await api.post(TRANSACTIONS_ENDPOINT, newTransaction);
+    return response.data;
   },
 
   async getCategories(): Promise<Category[]> {
-    const response = await fetch(`${BASE_URL}/transaction/category`);
-    return response.json();
+    const response = await api.get(CATEGORIES_ENDPOINT);
+    let data = response.data;
+
+    if (data && !Array.isArray(data)) {
+      const obj = data as Record<string, unknown>;
+      if (Array.isArray(obj.data)) {
+        data = obj.data;
+      } else if (Array.isArray(obj.categories)) {
+        data = obj.categories;
+      } else {
+        console.error('getCategories: response.data is not an array', data);
+        data = [];
+      }
+    } else if (!data) {
+      data = [];
+    }
+    return data as Category[];
   },
 
   async addCategory(category: Omit<Category, 'id'>): Promise<Category> {
-    const response = await fetch(`${BASE_URL}/transaction/category`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(category)
-    });
-    return response.json();
+    const response = await api.post(CATEGORIES_ENDPOINT, category);
+    return response.data;
   },
 
   async updateCategory(id: string, category: Omit<Category, 'id'>): Promise<Category> {
-    const response = await fetch(`${BASE_URL}/categories/${id}`, {
-      method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(category)
-    });
-    return response.json();
+    const response = await api.put(`${CATEGORIES_ENDPOINT}/${id}`, category);
+    return response.data;
   },
 
   async getBalance() {
     const transactions = await this.getTransactions();
+
+    if (!Array.isArray(transactions)) {
+      console.error('getBalance: transactions is not an array', transactions);
+      return { incomes: 0, expenses: 0, total: 0 };
+    }
+
     const incomes = transactions
       .filter(t => t.type === 'income')
       .reduce((acc, t) => acc + t.amount, 0);

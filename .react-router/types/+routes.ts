@@ -34,12 +34,15 @@ type Pages = {
       "id": string;
     };
   };
+  "/usuarios": {
+    params: {};
+  };
 };
 
 type RouteFiles = {
   "root.tsx": {
     id: "root";
-    page: "/" | "/login" | "/finance" | "/finance/categories" | "/finance/new" | "/torneios" | "/torneios/:id";
+    page: "/" | "/login" | "/finance" | "/finance/categories" | "/finance/new" | "/torneios" | "/torneios/:id" | "/usuarios";
   };
   "pages/Auth/LoginPage.tsx": {
     id: "pages/Auth/LoginPage";
@@ -47,7 +50,7 @@ type RouteFiles = {
   };
   "components/AdminLayout.tsx": {
     id: "components/AdminLayout";
-    page: "/" | "/finance" | "/finance/categories" | "/finance/new" | "/torneios" | "/torneios/:id";
+    page: "/" | "/finance" | "/finance/categories" | "/finance/new" | "/torneios" | "/torneios/:id" | "/usuarios";
   };
   "pages/Dashboard/DashboardPage.tsx": {
     id: "pages/Dashboard/DashboardPage";
@@ -73,6 +76,10 @@ type RouteFiles = {
     id: "pages/Tournaments/TournamentDetailsPage";
     page: "/torneios/:id";
   };
+  "pages/Users/UsersPage.tsx": {
+    id: "pages/Users/UsersPage";
+    page: "/usuarios";
+  };
 };
 
 type RouteModules = {
@@ -85,4 +92,5 @@ type RouteModules = {
   "pages/Finance/NewTransactionPage": typeof import("./src/pages/Finance/NewTransactionPage.tsx");
   "pages/Tournaments/TournamentsPage": typeof import("./src/pages/Tournaments/TournamentsPage.tsx");
   "pages/Tournaments/TournamentDetailsPage": typeof import("./src/pages/Tournaments/TournamentDetailsPage.tsx");
+  "pages/Users/UsersPage": typeof import("./src/pages/Users/UsersPage.tsx");
 };

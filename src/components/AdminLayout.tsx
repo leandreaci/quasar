@@ -1,12 +1,25 @@
 import { useState, useEffect } from "react";
-import { NavLink, Outlet, useNavigate } from "react-router";
+import { NavLink, Outlet, useNavigate, useLocation } from "react-router";
 import { authService } from "../services/authService";
 import type { User } from "../types/auth";
 
 export default function AdminLayout() {
   const navigate = useNavigate();
+  const location = useLocation();
   const [currentUser, setCurrentUser] = useState<User | null>(null);
   const [isCheckingAuth, setIsCheckingAuth] = useState(true);
+
+  const getPageTitle = () => {
+    const path = location.pathname;
+    if (path === '/') return 'Dashboard';
+    if (path.startsWith('/finance/categories')) return 'Categorias';
+    if (path.startsWith('/finance/new')) return 'Nova Transação';
+    if (path.startsWith('/finance')) return 'Financeiro';
+    if (path.startsWith('/torneios/')) return 'Detalhes do Torneio';
+    if (path.startsWith('/torneios')) return 'Torneios';
+    if (path.startsWith('/usuarios')) return 'Usuários';
+    return 'Dashboard';
+  };
 
   useEffect(() => {
     const user = authService.getCurrentUser();
@@ -60,6 +73,7 @@ export default function AdminLayout() {
           </div>
           <MenuLink to="/estoque" icon={<i className="fa-solid fa-box"></i>} disabled>Estoque</MenuLink>
           <MenuLink to="/torneios" icon={<i className="fa-solid fa-trophy"></i>}>Torneios</MenuLink>
+          <MenuLink to="/usuarios" icon={<i className="fa-solid fa-user-shield"></i>}>Usuários</MenuLink>
           <MenuLink to="/clientes" icon={<i className="fa-solid fa-users"></i>} disabled>Clientes</MenuLink>
         </nav>
 
@@ -90,7 +104,7 @@ export default function AdminLayout() {
           <div className="flex items-center gap-2 text-sm font-medium text-slate-500">
             <span>Quasar</span>
             <span className="text-slate-300">/</span>
-            <span className="text-purple-900 font-bold capitalize">Dashboard</span>
+            <span className="text-purple-900 font-bold capitalize">{getPageTitle()}</span>
           </div>
 
           <div className="flex items-center gap-4">

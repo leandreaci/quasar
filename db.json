@@ -588,5 +588,21 @@
       ]
     }
   ],
+  "users": [
+    {
+      "id": "1",
+      "name": "Leandro Andreaci",
+      "email": "leandro@voidstore.com",
+      "role": "administrator",
+      "password": "quasar123"
+    },
+    {
+      "id": "2",
+      "name": "João Silva",
+      "email": "joao@voidstore.com",
+      "role": "funcionario",
+      "password": "funcionario123"
+    }
+  ],
   "$schema": "./node_modules/json-server/schema.json"
 }

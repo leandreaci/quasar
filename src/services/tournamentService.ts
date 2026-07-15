@@ -1,6 +1,5 @@
+import api from './api';
 import { type Tournament, type Player, type Round, type Pairing } from '../types/tournament';
-
-const BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:3001';
 
 export const getTableSizes = (numPlayers: number): number[] => {
   if (numPlayers < 3) return [numPlayers];
@@ -10,7 +9,7 @@ export const getTableSizes = (numPlayers: number): number[] => {
   if (numPlayers === 6) return [3, 3];
   if (numPlayers === 7) return [4, 3];
   if (numPlayers === 8) return [4, 4];
-  
+
   const remainder = numPlayers % 4;
   if (remainder === 0) return Array(numPlayers / 4).fill(4);
   if (remainder === 3) return [...Array(Math.floor(numPlayers / 4)).fill(4), 3];
@@ -21,7 +20,7 @@ export const getTableSizes = (numPlayers: number): number[] => {
 
 export const generatePairings = (players: Player[], isCommander: boolean, isSingleElim: boolean, currentRound: number, previousRound?: Round): Pairing[] => {
   const pairings: Pairing[] = [];
-  
+
   // If Single Elimination, only winners of the previous round advance
   let eligiblePlayers = players.filter(p => !p.dropped);
   if (isSingleElim && currentRound > 1 && previousRound) {
@@ -46,7 +45,7 @@ export const generatePairings = (players: Player[], isCommander: boolean, isSing
     sortedPlayers.sort((a, b) => b.points - a.points);
   }
 
-  let pool = [...sortedPlayers];
+  const pool = [...sortedPlayers];
 
   if (isCommander) {
     // Commander Multi-player pairings (tables of 4 and 3)
@@ -61,7 +60,7 @@ export const generatePairings = (players: Player[], isCommander: boolean, isSing
       }
       const byePlayer = pool[byeIndex];
       pool.splice(byeIndex, 1);
-      
+
       pairings.push({
         table: 0,
         players: [byePlayer.id],
@@ -83,7 +82,7 @@ export const generatePairings = (players: Player[], isCommander: boolean, isSing
 
       for (let s = 1; s < size; s++) {
         if (pool.length === 0) break;
-        
+
         let bestOpponentIndex = 0;
         let leastRepeats = Infinity;
 
@@ -161,13 +160,13 @@ export const generatePairings = (players: Player[], isCommander: boolean, isSing
 
 export const tournamentService = {
   async getTournaments(): Promise<Tournament[]> {
-    const response = await fetch(`${BASE_URL}/tournaments`);
-    return response.json();
+    const response = await api.get<Tournament[]>('/tournaments');
+    return response.data;
   },
 
   async getTournamentById(id: string): Promise<Tournament> {
-    const response = await fetch(`${BASE_URL}/tournaments/${id}`);
-    return response.json();
+    const response = await api.get<Tournament>(`/tournaments/${id}`);
+    return response.data;
   },
 
   async createTournament(tournament: Omit<Tournament, 'id' | 'players' | 'rounds' | 'currentRound' | 'status'>): Promise<Tournament> {
@@ -180,13 +179,8 @@ export const tournamentService = {
       rounds: []
     };
 
-    const response = await fetch(`${BASE_URL}/tournaments`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(newTournament)
-    });
-
-    return response.json();
+    const response = await api.post<Tournament>('/tournaments', newTournament);
+    return response.data;
   },
 
   async addPlayer(tournamentId: string, playerName: string): Promise<Tournament> {
@@ -209,18 +203,13 @@ export const tournamentService = {
 
     tournament.players.push(newPlayer);
 
-    const response = await fetch(`${BASE_URL}/tournaments/${tournamentId}`, {
-      method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(tournament)
-    });
-
-    return response.json();
+    const response = await api.put<Tournament>(`/tournaments/${tournamentId}`, tournament);
+    return response.data;
   },
 
   async removePlayer(tournamentId: string, playerId: string): Promise<Tournament> {
     const tournament = await this.getTournamentById(tournamentId);
-    
+
     if (tournament.status === 'registration') {
       // Completely remove player if tournament hasn't started yet
       tournament.players = tournament.players.filter(p => p.id !== playerId);
@@ -230,13 +219,8 @@ export const tournamentService = {
       if (player) player.dropped = true;
     }
 
-    const response = await fetch(`${BASE_URL}/tournaments/${tournamentId}`, {
-      method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(tournament)
-    });
-
-    return response.json();
+    const response = await api.put<Tournament>(`/tournaments/${tournamentId}`, tournament);
+    return response.data;
   },
 
   async startTournament(tournamentId: string): Promise<Tournament> {
@@ -247,12 +231,12 @@ export const tournamentService = {
 
     tournament.status = 'active';
     tournament.currentRound = 1;
-    
+
     // Generate Round 1 pairings
     const isCommander = tournament.format === 'cEDH' || tournament.format === 'commander-500';
     const isSingleElim = tournament.type === 'single-elimination';
     const firstRoundPairings = generatePairings(tournament.players, isCommander, isSingleElim, 1);
-    
+
     // If there was a bye, credit the points immediately
     firstRoundPairings.forEach(p => {
       if (p.isBye) {
@@ -274,13 +258,8 @@ export const tournamentService = {
 
     tournament.rounds.push(newRound);
 
-    const response = await fetch(`${BASE_URL}/tournaments/${tournamentId}`, {
-      method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(tournament)
-    });
-
-    return response.json();
+    const response = await api.put<Tournament>(`/tournaments/${tournamentId}`, tournament);
+    return response.data;
   },
 
   async reportMatch(tournamentId: string, roundNumber: number, table: number, winnerId: string | 'draw'): Promise<Tournament> {
@@ -354,13 +333,8 @@ export const tournamentService = {
       round.status = 'completed';
     }
 
-    const response = await fetch(`${BASE_URL}/tournaments/${tournamentId}`, {
-      method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(tournament)
-    });
-
-    return response.json();
+    const response = await api.put<Tournament>(`/tournaments/${tournamentId}`, tournament);
+    return response.data;
   },
 
   async nextRound(tournamentId: string): Promise<Tournament> {
@@ -387,9 +361,9 @@ export const tournamentService = {
     const isCommander = tournament.format === 'cEDH' || tournament.format === 'commander-500';
     const isSingleElim = tournament.type === 'single-elimination';
     const nextRoundNumber = tournament.currentRound + 1;
-    
+
     const nextRoundPairings = generatePairings(tournament.players, isCommander, isSingleElim, nextRoundNumber, lastRound);
-    
+
     if (nextRoundPairings.length === 0) {
       // No players left to pair (common in single-elimination final)
       return this.finishTournament(tournamentId);
@@ -418,25 +392,15 @@ export const tournamentService = {
 
     tournament.rounds.push(newRound);
 
-    const response = await fetch(`${BASE_URL}/tournaments/${tournamentId}`, {
-      method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(tournament)
-    });
-
-    return response.json();
+    const response = await api.put<Tournament>(`/tournaments/${tournamentId}`, tournament);
+    return response.data;
   },
 
   async finishTournament(tournamentId: string): Promise<Tournament> {
     const tournament = await this.getTournamentById(tournamentId);
     tournament.status = 'finished';
 
-    const response = await fetch(`${BASE_URL}/tournaments/${tournamentId}`, {
-      method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(tournament)
-    });
-
-    return response.json();
+    const response = await api.put<Tournament>(`/tournaments/${tournamentId}`, tournament);
+    return response.data;
   }
 };

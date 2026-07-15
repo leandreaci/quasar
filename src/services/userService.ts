@@ -1,7 +1,7 @@
 import api from './api';
 import type { SystemUser } from '../types/user';
 
-const ENDPOINT = '/users';
+const ENDPOINT = '/user';
 
 export const userService = {
   async getUsers(): Promise<SystemUser[]> {

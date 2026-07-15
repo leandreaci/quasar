@@ -169,10 +169,10 @@ export default function UsersPage() {
   };
 
   const filteredUsers = users.filter(user => {
-    const matchesSearch = 
-      user.name.toLowerCase().includes(searchTerm.toLowerCase()) || 
+    const matchesSearch =
+      user.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
       user.email.toLowerCase().includes(searchTerm.toLowerCase());
-    
+
     const matchesRole = roleFilter === 'all' || user.role === roleFilter;
 
     return matchesSearch && matchesRole;
@@ -234,7 +234,7 @@ export default function UsersPage() {
                 className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500/20 focus:border-purple-500 transition-all text-sm font-medium"
               />
             </div>
-            
+
             {/* Role Filter Select */}
             <div className="flex items-center gap-2 w-full md:w-auto">
               <label className="text-xs font-black text-purple-950 uppercase tracking-wider shrink-0 hidden sm:inline">Cargo:</label>
@@ -255,7 +255,7 @@ export default function UsersPage() {
             <div className="px-6 py-4 bg-purple-50/20 border-b border-slate-100 flex items-center justify-between">
               <h3 className="text-xs font-black text-purple-900 uppercase tracking-widest">Colaboradores ({filteredUsers.length})</h3>
             </div>
-            
+
             <div className="divide-y divide-slate-100">
               {fetching ? (
                 <div className="p-16 text-center space-y-3">
@@ -286,7 +286,7 @@ export default function UsersPage() {
                           <span className="font-extrabold text-slate-800 text-base leading-tight">
                             {user.name}
                           </span>
-                          
+
                           {/* Role Badge */}
                           {user.role === 'administrator' ? (
                             <span className="inline-flex items-center text-[10px] font-black uppercase px-2 py-0.5 rounded-lg bg-purple-50 text-purple-700 border border-purple-100 tracking-wider">
@@ -296,7 +296,7 @@ export default function UsersPage() {
                           ) : (
                             <span className="inline-flex items-center text-[10px] font-black uppercase px-2 py-0.5 rounded-lg bg-cyan-50 text-cyan-700 border border-cyan-100 tracking-wider">
                               <i className="fa-solid fa-user-gear text-[9px] mr-1"></i>
-                              Funcinário
+                              Funcionário
                             </span>
                           )}
                         </div>

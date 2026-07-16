@@ -133,23 +133,26 @@ export default function NewTransactionPage() {
           <div className="space-y-2">
             <label className="text-xs font-black text-purple-900 uppercase tracking-widest">Categoria</label>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-              {categories.map(c => (
-                <label
-                  key={c.id}
-                  className={`p-4 rounded-2xl border-2 transition-all text-left flex flex-col gap-2 cursor-pointer ${selectedCategoryId === c.id ? 'border-purple-600 bg-purple-50/50' : 'border-slate-100 bg-white hover:border-purple-200'} ${errors.categoryId ? 'border-rose-200 bg-rose-50/20' : ''}`}
-                >
-                  <input
-                    type="radio"
-                    value={c.id}
-                    {...register('categoryId')}
-                    className="sr-only"
-                  />
-                  <div className="h-3 w-3 rounded-full" style={{ backgroundColor: c.color }} />
-                  <span className={`text-[10px] font-black uppercase tracking-tight ${selectedCategoryId === c.id ? 'text-purple-900' : 'text-slate-500'}`}>
-                    {c.name}
-                  </span>
-                </label>
-              ))}
+              {categories.map(c => {
+                const isSelected = String(selectedCategoryId) === String(c.id);
+                return (
+                  <label
+                    key={c.id}
+                    className={`p-4 rounded-2xl border-2 transition-all text-left flex flex-col gap-2 cursor-pointer ${isSelected ? 'border-purple-600 bg-purple-50/50' : 'border-slate-100 bg-white hover:border-purple-200'} ${errors.categoryId ? 'border-rose-200 bg-rose-50/20' : ''}`}
+                  >
+                    <input
+                      type="radio"
+                      value={c.id}
+                      {...register('categoryId')}
+                      className="sr-only"
+                    />
+                    <div className="h-3 w-3 rounded-full" style={{ backgroundColor: c.color }} />
+                    <span className={`text-[10px] font-black uppercase tracking-tight ${isSelected ? 'text-purple-900' : 'text-slate-500'}`}>
+                      {c.name}
+                    </span>
+                  </label>
+                );
+              })}
             </div>
             {errors.categoryId && <p className="text-[10px] text-rose-500 font-bold uppercase">{errors.categoryId.message}</p>}
           </div>

@@ -9,6 +9,7 @@ export default [
     route("finance/new", "pages/Finance/NewTransactionPage.tsx"),
     route("torneios", "pages/Tournaments/TournamentsPage.tsx"),
     route("torneios/:id", "pages/Tournaments/TournamentDetailsPage.tsx"),
+    route("estoque", "pages/Stock/StockPage.tsx"),
     route("usuarios", "pages/Users/UsersPage.tsx")
   ]),
 ] satisfies RouteConfig;

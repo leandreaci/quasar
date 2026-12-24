@@ -17,6 +17,7 @@ export default function AdminLayout() {
     if (path.startsWith('/finance')) return 'Financeiro';
     if (path.startsWith('/torneios/')) return 'Detalhes do Torneio';
     if (path.startsWith('/torneios')) return 'Torneios';
+    if (path.startsWith("/estoque")) return "Estoque Conveniência";
     if (path.startsWith('/usuarios')) return 'Usuários';
     return 'Dashboard';
   };
@@ -71,7 +72,7 @@ export default function AdminLayout() {
           <div className="pt-4 pb-2 px-3">
             <p className="text-[10px] font-black text-purple-400 uppercase tracking-widest">Gestão</p>
           </div>
-          <MenuLink to="/estoque" icon={<i className="fa-solid fa-box"></i>} disabled>Estoque</MenuLink>
+          <MenuLink to="/estoque" icon={<i className="fa-solid fa-box"></i>}>Estoque</MenuLink>
           <MenuLink to="/torneios" icon={<i className="fa-solid fa-trophy"></i>}>Torneios</MenuLink>
           <MenuLink to="/usuarios" icon={<i className="fa-solid fa-user-shield"></i>}>Usuários</MenuLink>
           <MenuLink to="/clientes" icon={<i className="fa-solid fa-users"></i>} disabled>Clientes</MenuLink>

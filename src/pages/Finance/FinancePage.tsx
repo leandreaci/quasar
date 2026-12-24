@@ -146,7 +146,7 @@ export default function FinancePage() {
 
               <Tabs.Panel value="history" className="p-0">
                 {/* Filter Bar */}
-                <form 
+                <form
                   onSubmit={handleSubmit(onApplyFilters)}
                   className="p-4 bg-purple-50/10 border-b border-slate-100 grid grid-cols-1 sm:grid-cols-4 items-end gap-4"
                 >
@@ -224,7 +224,7 @@ export default function FinancePage() {
                           <div>
                             <p className="font-bold text-slate-800 text-sm group-hover:text-purple-900 transition-colors">{t.description}</p>
                             <p className="text-[11px] text-slate-400 font-medium">
-                              {categories.find(c => c.id === t.categoryId)?.name} • {new Date(t.date).toLocaleDateString('pt-BR')}
+                              { t.category.name } • {new Date(t.date).toLocaleDateString('pt-BR')}
                             </p>
                           </div>
                         </div>
@@ -246,12 +246,12 @@ export default function FinancePage() {
                         {editingCategory ? 'Editar Categoria' : 'Nova Categoria'}
                       </h3>
                       <p className="text-slate-400 text-xs font-medium">
-                        {editingCategory 
-                          ? 'Altere os dados da categoria selecionada.' 
+                        {editingCategory
+                          ? 'Altere os dados da categoria selecionada.'
                           : 'Adicione um novo grupo para organizar seus lançamentos.'}
                       </p>
                     </div>
-                    <CategoryForm 
+                    <CategoryForm
                       onSave={handleSaveCategory}
                       editingCategory={editingCategory}
                       onCancelEdit={() => setEditingCategory(null)}
@@ -427,8 +427,8 @@ function CategoryForm({ onSave, editingCategory, onCancelEdit }: { onSave: (data
               )}
             </button>
           ))}
-          
-          <label 
+
+          <label
             className={`h-7 w-7 rounded-full border-2 transition-all cursor-pointer flex items-center justify-center relative ${!PRESET_COLORS.includes(selectedColor) ? 'border-purple-900 scale-110 shadow' : 'border-slate-200 hover:scale-105'}`}
             style={{ backgroundColor: !PRESET_COLORS.includes(selectedColor) ? selectedColor : '#ffffff' }}
             title="Cor personalizada"

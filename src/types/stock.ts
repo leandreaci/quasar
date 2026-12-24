@@ -1,0 +1,25 @@
+export type StockCategory = 'Bebidas' | 'Acessórios' | 'Alimentos' | 'Suplementos' | 'Outros';
+
+export const STOCK_CATEGORIES: StockCategory[] = ['Bebidas', 'Acessórios', 'Alimentos', 'Suplementos', 'Outros'];
+
+/** Item persisted in the backend (mirrors ESTOQUE_CONVENIENCIA sheet inputs). */
+export interface StockItem {
+  id: string;
+  name: string;
+  category: StockCategory;
+  unitCost: number;
+  salePrice: number;
+  initialQty: number;
+  entriesQty: number;
+  exitsQty: number;
+}
+
+/** Item enriched with the computed columns of the sheet. */
+export interface StockItemWithMetrics extends StockItem {
+  grossMargin: number;       // Preço Venda - Custo
+  marginPercent: number;     // Margem / Preço Venda
+  currentStock: number;      // Inicial + Entradas - Saídas
+  stockValue: number;        // Estoque Atual * Custo
+}
+
+export type StockMovementType = 'entry' | 'exit';

@@ -11,8 +11,17 @@ export interface Transaction {
   description: string;
   amount: number;
   type: TransactionType;
-  category: Category;
+  /** A API devolve a categoria aninhada; pode faltar em lançamentos antigos. */
+  category?: Category;
   date: string;
+}
+
+/** Corpo enviado ao criar um lançamento: a API recebe só o id da categoria. */
+export interface NewTransaction {
+  description: string;
+  amount: number;
+  type: TransactionType;
+  categoryId?: string;
 }
 
 export const DEFAULT_CATEGORIES: Category[] = [

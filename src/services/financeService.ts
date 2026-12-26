@@ -1,24 +1,12 @@
 import api from './api';
-import type { Transaction, Category } from '../types/finance';
+import type { Transaction, NewTransaction, Category } from '../types/finance';
 
 const TRANSACTIONS_ENDPOINT = '/transaction';
 const CATEGORIES_ENDPOINT = '/transaction/category';
 
-export interface TransactionFilters {
-  startDate?: string;
-  endDate?: string;
-  type?: 'income' | 'expense' | 'all';
-}
-
 export const financeService = {
-  async getTransactions(filters?: TransactionFilters): Promise<Transaction[]> {
-    let url = `${TRANSACTIONS_ENDPOINT}?_sort=date`;
-
-    if (filters?.type && filters.type !== 'all') {
-      url += `&type=${filters.type}`;
-    }
-
-    const response = await api.get(url);
+  async getTransactions(): Promise<Transaction[]> {
+    const response = await api.get(`${TRANSACTIONS_ENDPOINT}?_sort=date`);
     let data = response.data;
 
     if (data && !Array.isArray(data)) {
@@ -35,18 +23,10 @@ export const financeService = {
       data = [];
     }
 
-    // Client-side date filtering since json-server date filtering is limited
-    if (filters?.startDate) {
-      data = (data as Transaction[]).filter(t => new Date(t.date) >= new Date(filters.startDate!));
-    }
-    if (filters?.endDate) {
-      data = (data as Transaction[]).filter(t => new Date(t.date) <= new Date(filters.endDate!));
-    }
-
     return data as Transaction[];
   },
 
-  async addTransaction(transaction: Omit<Transaction, 'id' | 'date'>): Promise<Transaction> {
+  async addTransaction(transaction: NewTransaction): Promise<Transaction> {
     const newTransaction = {
       ...transaction,
       date: new Date().toISOString()

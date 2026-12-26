@@ -6,117 +6,130 @@ import type { User } from "../types/auth";
 export default function AdminLayout() {
   const navigate = useNavigate();
   const location = useLocation();
-  const [currentUser, setCurrentUser] = useState<User | null>(null);
-  const [isCheckingAuth, setIsCheckingAuth] = useState(true);
+  const [currentUser] = useState<User | null>(() => authService.getCurrentUser());
+  // O menu mobile fica aberto apenas na rota em que foi aberto (fecha sozinho ao navegar)
+  const [menuPath, setMenuPath] = useState<string | null>(null);
+  const menuOpen = menuPath === location.pathname;
+  const setMenuOpen = (open: boolean) => setMenuPath(open ? location.pathname : null);
 
   const getPageTitle = () => {
     const path = location.pathname;
     if (path === '/') return 'Dashboard';
     if (path.startsWith('/finance/categories')) return 'Categorias';
-    if (path.startsWith('/finance/new')) return 'Nova Transação';
     if (path.startsWith('/finance')) return 'Financeiro';
-    if (path.startsWith('/torneios/')) return 'Detalhes do Torneio';
+    if (path.startsWith('/torneios/')) return 'Detalhes do torneio';
     if (path.startsWith('/torneios')) return 'Torneios';
-    if (path.startsWith("/estoque")) return "Estoque Conveniência";
+    if (path.startsWith('/estoque')) return 'Estoque Conveniência';
     if (path.startsWith('/usuarios')) return 'Usuários';
     return 'Dashboard';
   };
 
   useEffect(() => {
-    const user = authService.getCurrentUser();
-    if (!user) {
-      navigate("/login", { replace: true });
-    } else {
-      setCurrentUser(user);
-      setIsCheckingAuth(false);
-    }
-  }, [navigate]);
+    if (!currentUser) navigate("/login", { replace: true });
+  }, [currentUser, navigate]);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const closeOnEscape = (e: KeyboardEvent) => { if (e.key === 'Escape') setMenuPath(null); };
+    window.addEventListener('keydown', closeOnEscape);
+    return () => window.removeEventListener('keydown', closeOnEscape);
+  }, [menuOpen]);
 
   const handleLogout = () => {
     authService.logout();
     navigate("/login", { replace: true });
   };
 
-  if (isCheckingAuth) {
+  if (!currentUser) {
     return (
-      <div className="min-h-screen bg-slate-900 flex items-center justify-center">
+      <div className="min-h-screen bg-ink flex items-center justify-center">
         <div className="text-center space-y-4">
-          <i className="fa-solid fa-spinner animate-spin text-4xl text-cyan-500"></i>
-          <p className="text-slate-400 text-xs font-bold tracking-widest uppercase animate-pulse">Verificando sessão...</p>
+          <i className="fa-solid fa-spinner animate-spin text-3xl text-void-soft" aria-hidden="true"></i>
+          <p className="text-muted text-sm font-medium">Verificando sessão…</p>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="flex min-h-screen bg-slate-50 font-sans text-slate-900">
+    <div className="flex min-h-screen bg-ink font-sans text-fg">
       {/* Sidebar */}
-      <aside className="fixed inset-y-0 left-0 w-64 bg-purple-900 text-purple-100 flex flex-col shadow-2xl z-50">
-        <div className="p-6 flex items-center gap-3">
-          <div className="h-10 w-10 bg-white rounded-xl overflow-hidden flex items-center justify-center shadow-inner border border-purple-800/30">
+      <aside
+        className={`fixed inset-y-0 left-0 w-64 bg-surface border-r border-line flex flex-col z-50 transition-[transform,visibility] duration-200 ease-out lg:visible lg:translate-x-0 ${menuOpen ? 'visible translate-x-0' : 'invisible -translate-x-full'}`}
+      >
+        <div className="px-5 py-6 flex items-center gap-3">
+          <div className="h-10 w-10 rounded-xl overflow-hidden ring-1 ring-line">
             <img
-              src="https://repositorio.sbrauble.com/arquivos/up/ecom/logo/6977a2a398386-4dhz8-jldw4-2230066046977a2a39838e.jpg"
-              alt="Void Logo"
+              src="/void-logo.png"
+              alt="Void Store"
               className="h-full w-full object-cover"
             />
           </div>
           <div>
-            <h1 className="font-black text-white leading-none tracking-tight">QUASAR</h1>
-            <p className="text-[10px] font-bold text-purple-400 uppercase tracking-widest mt-1">By Void Store</p>
+            <p className="font-extrabold text-lg leading-none tracking-tight">Quasar</p>
+            <p className="text-xs text-muted mt-1">por Void Store</p>
           </div>
         </div>
 
-        <nav className="flex-1 px-4 py-6 space-y-2">
-          <MenuLink to="/" end icon={<i className="fa-solid fa-house"></i>}>Dashboard</MenuLink>
-          <MenuLink to="/finance" icon={<i className="fa-solid fa-wallet"></i>}>Financeiro</MenuLink>
-          <div className="pt-4 pb-2 px-3">
-            <p className="text-[10px] font-black text-purple-400 uppercase tracking-widest">Gestão</p>
-          </div>
-          <MenuLink to="/estoque" icon={<i className="fa-solid fa-box"></i>}>Estoque</MenuLink>
-          <MenuLink to="/torneios" icon={<i className="fa-solid fa-trophy"></i>}>Torneios</MenuLink>
-          <MenuLink to="/usuarios" icon={<i className="fa-solid fa-user-shield"></i>}>Usuários</MenuLink>
-          <MenuLink to="/clientes" icon={<i className="fa-solid fa-users"></i>} disabled>Clientes</MenuLink>
+        <nav className="flex-1 min-h-0 overflow-y-auto px-3 py-4 space-y-1" aria-label="Principal">
+          <MenuLink to="/" end icon="fa-house">Dashboard</MenuLink>
+          <MenuLink to="/finance" icon="fa-wallet">Financeiro</MenuLink>
+          <p className="pt-6 pb-2 px-3 text-xs font-semibold text-faint">Gestão</p>
+          <MenuLink to="/estoque" icon="fa-box-open">Estoque</MenuLink>
+          <MenuLink to="/torneios" icon="fa-trophy">Torneios</MenuLink>
+          <MenuLink to="/usuarios" icon="fa-user-shield">Usuários</MenuLink>
+          <MenuLink to="/clientes" icon="fa-users" disabled>Clientes</MenuLink>
         </nav>
 
-        <div className="p-4 border-t border-purple-800/50 bg-purple-950/30 flex items-center justify-between gap-2">
+        <div className="p-4 border-t border-line flex items-center justify-between gap-2">
           <div className="flex items-center gap-3 overflow-hidden">
-            <div className="h-8 w-8 rounded-full bg-purple-500/20 border border-purple-400/30 flex items-center justify-center text-xs font-bold shrink-0">
-              {currentUser?.avatar || 'LA'}
+            <div className="h-9 w-9 rounded-full bg-void/20 text-void-soft flex items-center justify-center text-xs font-bold shrink-0">
+              {currentUser.avatar || 'U'}
             </div>
             <div className="overflow-hidden">
-              <p className="text-xs font-bold text-white truncate">{currentUser?.name || 'Leandro Andreaci'}</p>
-              <p className="text-[10px] text-purple-400 truncate">{currentUser?.role || 'Store Manager'}</p>
+              <p className="text-sm font-semibold truncate">{currentUser.name || 'Usuário'}</p>
+              <p className="text-xs text-muted truncate">{currentUser.role || 'Gerente'}</p>
             </div>
           </div>
           <button
             onClick={handleLogout}
-            className="h-8 w-8 rounded-lg hover:bg-white/10 hover:text-white text-purple-300 transition-colors flex items-center justify-center text-sm cursor-pointer shrink-0"
+            className="h-9 w-9 rounded-lg text-muted hover:bg-raised hover:text-fg transition-colors flex items-center justify-center cursor-pointer shrink-0"
             title="Sair"
+            aria-label="Sair"
           >
-            <i className="fa-solid fa-right-from-bracket"></i>
+            <i className="fa-solid fa-right-from-bracket" aria-hidden="true"></i>
           </button>
         </div>
       </aside>
 
+      {menuOpen && (
+        <button
+          className="fixed inset-0 z-40 bg-ink/70 lg:hidden"
+          aria-label="Fechar menu"
+          onClick={() => setMenuOpen(false)}
+        />
+      )}
+
       {/* Main Content */}
-      <main className="flex-1 pl-64">
-        {/* Top Header */}
-        <header className="sticky top-0 h-16 bg-white/80 backdrop-blur-md border-b border-slate-200 px-8 flex items-center justify-between z-40">
-          <div className="flex items-center gap-2 text-sm font-medium text-slate-500">
-            <span>Quasar</span>
-            <span className="text-slate-300">/</span>
-            <span className="text-purple-900 font-bold capitalize">{getPageTitle()}</span>
+      <main className="flex-1 min-w-0 lg:pl-64">
+        <header className="sticky top-0 h-16 bg-ink border-b border-line px-4 sm:px-8 flex items-center justify-between z-30">
+          <div className="flex items-center gap-3 text-sm">
+            <button
+              className="lg:hidden h-10 w-10 -ml-2 rounded-lg text-muted hover:bg-raised flex items-center justify-center cursor-pointer"
+              aria-label="Abrir menu"
+              aria-expanded={menuOpen}
+              onClick={() => setMenuOpen(true)}
+            >
+              <i className="fa-solid fa-bars" aria-hidden="true"></i>
+            </button>
+            <span className="text-faint hidden sm:inline">Quasar</span>
+            <span className="text-line hidden sm:inline">/</span>
+            <span className="font-semibold">{getPageTitle()}</span>
           </div>
 
-          <div className="flex items-center gap-4">
-            <button className="h-9 w-9 flex items-center justify-center rounded-lg hover:bg-slate-100 transition-colors text-slate-500 text-sm">
-              <i className="fa-solid fa-bell"></i>
-            </button>
-          </div>
         </header>
 
-        {/* Content Area */}
-        <div className="p-8">
+        <div className="p-4 sm:p-8">
           <Outlet />
         </div>
       </main>
@@ -124,13 +137,13 @@ export default function AdminLayout() {
   );
 }
 
-function MenuLink({ to, children, icon, end, disabled }: { to: string, children: React.ReactNode, icon: React.ReactNode, end?: boolean, disabled?: boolean }) {
+function MenuLink({ to, children, icon, end, disabled }: { to: string, children: React.ReactNode, icon: string, end?: boolean, disabled?: boolean }) {
   if (disabled) {
     return (
-      <div className="flex items-center gap-3 px-4 py-3 rounded-xl text-purple-300/40 text-sm font-bold cursor-not-allowed grayscale">
-        <span className="text-lg opacity-50">{icon}</span>
+      <div className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-faint/60 text-sm font-semibold cursor-not-allowed" aria-disabled="true">
+        <i className={`fa-solid ${icon} w-5 text-center`} aria-hidden="true"></i>
         {children}
-        <span className="ml-auto text-[8px] bg-purple-800/50 px-1.5 py-0.5 rounded-full text-purple-400">EM BREVE</span>
+        <span className="ml-auto text-xs text-faint">Em breve</span>
       </div>
     );
   }
@@ -140,13 +153,13 @@ function MenuLink({ to, children, icon, end, disabled }: { to: string, children:
       to={to}
       end={end}
       className={({ isActive }) => `
-        flex items-center gap-3 px-4 py-3 rounded-xl transition-all text-sm font-bold
-        ${isActive 
-          ? 'bg-white text-purple-900 shadow-xl shadow-purple-950/20' 
-          : 'text-purple-300 hover:bg-purple-800/50 hover:text-white'}
+        flex items-center gap-3 px-3 py-2.5 rounded-xl transition-colors text-sm font-semibold
+        ${isActive
+          ? 'bg-void text-white'
+          : 'text-muted hover:bg-raised hover:text-fg'}
       `}
     >
-      <span className="text-lg">{icon}</span>
+      <i className={`fa-solid ${icon} w-5 text-center`} aria-hidden="true"></i>
       {children}
     </NavLink>
   );

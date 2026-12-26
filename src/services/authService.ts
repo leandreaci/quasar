@@ -46,7 +46,7 @@ export const authService = {
     const user: User = {
       email: userData.email,
       name: userData.name,
-      role: 'Store Manager', // Default fallback role
+      role: 'Gerente', // Default fallback role
       avatar: initials,
     };
 

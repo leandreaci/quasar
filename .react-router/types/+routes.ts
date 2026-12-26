@@ -23,9 +23,6 @@ type Pages = {
   "/finance/categories": {
     params: {};
   };
-  "/finance/new": {
-    params: {};
-  };
   "/torneios": {
     params: {};
   };
@@ -45,7 +42,7 @@ type Pages = {
 type RouteFiles = {
   "root.tsx": {
     id: "root";
-    page: "/" | "/login" | "/finance" | "/finance/categories" | "/finance/new" | "/torneios" | "/torneios/:id" | "/estoque" | "/usuarios";
+    page: "/" | "/login" | "/finance" | "/finance/categories" | "/torneios" | "/torneios/:id" | "/estoque" | "/usuarios";
   };
   "pages/Auth/LoginPage.tsx": {
     id: "pages/Auth/LoginPage";
@@ -53,7 +50,7 @@ type RouteFiles = {
   };
   "components/AdminLayout.tsx": {
     id: "components/AdminLayout";
-    page: "/" | "/finance" | "/finance/categories" | "/finance/new" | "/torneios" | "/torneios/:id" | "/estoque" | "/usuarios";
+    page: "/" | "/finance" | "/finance/categories" | "/torneios" | "/torneios/:id" | "/estoque" | "/usuarios";
   };
   "pages/Dashboard/DashboardPage.tsx": {
     id: "pages/Dashboard/DashboardPage";
@@ -66,10 +63,6 @@ type RouteFiles = {
   "pages/Finance/CategoriesPage.tsx": {
     id: "pages/Finance/CategoriesPage";
     page: "/finance/categories";
-  };
-  "pages/Finance/NewTransactionPage.tsx": {
-    id: "pages/Finance/NewTransactionPage";
-    page: "/finance/new";
   };
   "pages/Tournaments/TournamentsPage.tsx": {
     id: "pages/Tournaments/TournamentsPage";
@@ -96,7 +89,6 @@ type RouteModules = {
   "pages/Dashboard/DashboardPage": typeof import("./src/pages/Dashboard/DashboardPage.tsx");
   "pages/Finance/FinancePage": typeof import("./src/pages/Finance/FinancePage.tsx");
   "pages/Finance/CategoriesPage": typeof import("./src/pages/Finance/CategoriesPage.tsx");
-  "pages/Finance/NewTransactionPage": typeof import("./src/pages/Finance/NewTransactionPage.tsx");
   "pages/Tournaments/TournamentsPage": typeof import("./src/pages/Tournaments/TournamentsPage.tsx");
   "pages/Tournaments/TournamentDetailsPage": typeof import("./src/pages/Tournaments/TournamentDetailsPage.tsx");
   "pages/Stock/StockPage": typeof import("./src/pages/Stock/StockPage.tsx");

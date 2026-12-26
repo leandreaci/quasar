@@ -81,4 +81,20 @@ export const stockService = {
       ? { entriesQty: item.entriesQty + qty }
       : { exitsQty: item.exitsQty + qty });
   },
+
+  /** Registers a multi-item sale atomically: validates every line before applying exits. */
+  async registerSale(lines: { id: string; qty: number }[]): Promise<void> {
+    const items = read();
+    for (const line of lines) {
+      const item = items.find((i) => i.id === line.id);
+      if (!item) throw new Error('Item não encontrado');
+      if (line.qty > withMetrics(item).currentStock) throw new Error(`Estoque insuficiente: ${item.name}`);
+    }
+    for (const line of lines) {
+      const item = items.find((i) => i.id === line.id)!;
+      item.exitsQty += line.qty;
+    }
+    write(items);
+    await delay(undefined);
+  },
 };

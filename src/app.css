@@ -1,17 +1,102 @@
 @import "tailwindcss";
 
+/*
+ * Quasar — "Booster lacrado" (dark).
+ * Fosco violeta-negro, roxo Void só no que é clicável, raridade como sistema de estado.
+ */
 @theme {
-  --color-primary: var(--color-purple-600);
-  --color-primary-hover: var(--color-purple-700);
-  --color-primary-light: var(--color-purple-100);
-  --color-primary-dark: var(--color-purple-900);
+  --color-ink: #14111b;
+  --color-surface: #1d1926;
+  --color-raised: #262131;
+  --color-line: #2e2839;
+  --color-line-soft: #231f2d;
+  --color-fg: #ece8f4;
+  --color-muted: #a69fb8;
+  --color-faint: #8a8399;
 
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif,
-    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --color-void: #7c3aed;
+  --color-void-strong: #5b21b6;
+  --color-void-soft: #b9a3fb;
+
+  /* Raridade: usada para faixas de valor (ex.: margem) e destaque de estado */
+  --color-mythic: #e8613c;
+  --color-rare: #d4a72c;
+  --color-uncommon: #b8c2cc;
+  --color-common: #5a5368;
+
+  --color-primary: var(--color-void);
+  --color-primary-hover: var(--color-void-strong);
+
+  --font-sans: "Figtree", ui-sans-serif, system-ui, sans-serif;
 }
 
 html,
 body {
   margin: 0;
   padding: 0;
+  background: var(--color-ink);
+  color: var(--color-fg);
+  color-scheme: dark;
+}
+
+body {
+  font-feature-settings: "tnum" 1;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--color-void) 55%, transparent);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-void-soft);
+  outline-offset: 2px;
+}
+
+input, select, textarea {
+  caret-color: var(--color-void-soft);
+}
+
+* {
+  scrollbar-color: var(--color-line) transparent;
+}
+
+/* Em @layer para que utilitários (ex.: xl:sticky) possam sobrescrever. */
+@layer components {
+  /* Gema de raridade (losango) */
+  .gem {
+    display: inline-block;
+    width: 0.625rem;
+    height: 0.625rem;
+    border-radius: 2px;
+    transform: rotate(45deg);
+    flex-shrink: 0;
+  }
+
+  /* Selo serrilhado de booster: borda superior do painel de ação principal */
+  .sealed {
+    position: relative;
+    border-top-left-radius: 4px;
+    border-top-right-radius: 4px;
+  }
+  .sealed::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -9px;
+    height: 10px;
+    background:
+      linear-gradient(135deg, transparent 50%, var(--seal, var(--color-surface)) 50%) 0 0 / 14px 10px repeat-x,
+      linear-gradient(225deg, transparent 50%, var(--seal, var(--color-surface)) 50%) 7px 0 / 14px 10px repeat-x;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
 }

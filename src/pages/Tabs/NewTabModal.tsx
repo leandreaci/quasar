@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { Customer } from '../../types/customer';
+import type { TabStatus } from '../../types/tab';
 import { formatCurrency, formatPhone, normalizeText, onlyDigits } from '../../utils/format';
 import { Field, FieldError, Icon } from '../../components/ui';
 import Modal from '../../components/ui/Modal';
@@ -10,8 +11,8 @@ const MAX_RESULTS = 6;
 interface NewTabModalProps {
   open: boolean;
   customers: Customer[];
-  /** Ids de clientes que já têm comanda aberta. */
-  openCustomerIds: Set<string>;
+  /** Situação da comanda sem pagar de cada cliente, por id. */
+  unpaidByCustomer: Map<string, TabStatus>;
   onClose: () => void;
   onPick: (customer: { id?: string; name: string }) => Promise<void>;
 }
@@ -24,7 +25,7 @@ export default function NewTabModal({ open, onClose, ...rest }: NewTabModalProps
   );
 }
 
-function CustomerPicker({ customers, openCustomerIds, onPick }: Omit<NewTabModalProps, 'open' | 'onClose'>) {
+function CustomerPicker({ customers, unpaidByCustomer, onPick }: Omit<NewTabModalProps, 'open' | 'onClose'>) {
   const [search, setSearch] = useState('');
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState(false);
@@ -62,7 +63,7 @@ function CustomerPicker({ customers, openCustomerIds, onPick }: Omit<NewTabModal
                     {formatPhone(c.phone)}{c.credit > 0 && ` · ${formatCurrency(c.credit)} de crédito`}
                   </span>
                 </span>
-                {openCustomerIds.has(c.id) && <span className="text-xs font-semibold text-muted">Já aberta</span>}
+                {unpaidByCustomer.has(c.id) && <span className="text-xs font-semibold text-muted">{unpaidByCustomer.get(c.id) === 'open' ? 'Já aberta' : 'Falta pagar'}</span>}
                 <Icon name="fa-chevron-right" className="text-xs text-faint" />
               </button>
             </li>

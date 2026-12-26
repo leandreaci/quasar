@@ -2,11 +2,12 @@ import { useState } from 'react';
 import { apiMessage } from '../../services/api';
 import { tabService, tabTotal } from '../../services/tabService';
 import type { StockItemWithMetrics } from '../../types/stock';
-import type { Tab, TabLine } from '../../types/tab';
+import type { Tab, TabLine, TabStatus } from '../../types/tab';
 import { formatCurrency, normalizeText, roundMoney } from '../../utils/format';
 import { FieldError, Icon, Segmented } from '../../components/ui';
 import Modal from '../../components/ui/Modal';
 import { buttonClass, iconButtonClass, inputClass } from '../../components/ui/styles';
+import { TAB_STATUS } from './labels';
 
 interface TabModalProps {
   tab: Tab | null;
@@ -16,6 +17,7 @@ interface TabModalProps {
   balance: number | null;
   onClose: () => void;
   onChanged: () => void;
+  onUpdated: (tab: Tab) => void;
   onFinished: (message: string) => void;
 }
 
@@ -24,7 +26,7 @@ type Product = Omit<TabLine, 'qty'> & { stock: number };
 export default function TabModal({ tab, customerName, ...rest }: TabModalProps) {
   const [busy, setBusy] = useState(false);
   return (
-    <Modal open={!!tab} onClose={() => { if (!busy) rest.onClose(); }} title={customerName} description={tab?.customerId ? 'Comanda aberta' : 'Comanda aberta, sem cadastro'} size="lg">
+    <Modal open={!!tab} onClose={() => { if (!busy) rest.onClose(); }} title={customerName} description={tab && `${TAB_STATUS[tab.status].label}${tab.status === 'closed' ? ', falta pagar' : ''}${tab.customerId ? '' : ' · sem cadastro'}`} size="lg">
       {tab && <TabContent key={tab.id} tab={tab} {...rest} busy={busy} setBusy={setBusy} />}
     </Modal>
   );
@@ -36,8 +38,7 @@ interface ContentProps extends Omit<TabModalProps, 'tab' | 'customerName'> {
   setBusy: (busy: boolean) => void;
 }
 
-function TabContent({ tab, items, balance, onChanged, onFinished, busy, setBusy }: ContentProps) {
-  const [step, setStep] = useState<'items' | 'pay'>('items');
+function TabContent({ tab, items, balance, onChanged, onUpdated, onFinished, busy, setBusy }: ContentProps) {
   const [search, setSearch] = useState('');
   const [method, setMethod] = useState<'cash' | 'credit'>('cash');
   const [confirmCancel, setConfirmCancel] = useState(false);
@@ -90,7 +91,21 @@ function TabContent({ tab, items, balance, onChanged, onFinished, busy, setBusy 
     }
   };
 
-  if (step === 'pay') {
+  const setStatus = async (status: Exclude<TabStatus, 'paid'>) => {
+    setBusy(true);
+    setError('');
+    try {
+      onUpdated(await tabService.setStatus(tab.id, status));
+    } catch (e) {
+      console.error('Error changing tab status:', e);
+      setError(apiMessage(e, status === 'closed' ? 'Não foi possível fechar a conta. Tente de novo.' : 'Não foi possível reabrir a comanda. Tente de novo.'));
+    } finally {
+      setBusy(false);
+      onChanged();
+    }
+  };
+
+  if (tab.status === 'closed') {
     const credit = method === 'credit' ? Math.min(balance ?? 0, total) : 0;
     const cash = roundMoney(total - credit);
     return (
@@ -124,15 +139,15 @@ function TabContent({ tab, items, balance, onChanged, onFinished, busy, setBusy 
             type="button"
             disabled={busy}
             onClick={() => run(
-              () => tabService.closeTab(tab.id, method === 'credit', cash),
-              cash > 0 ? `Comanda fechada. ${formatCurrency(cash)} no caixa.` : 'Comanda fechada com crédito da loja.',
-              'Não foi possível confirmar o fechamento. Se a comanda continuar aberta, nada foi cobrado: tente de novo.',
+              () => tabService.payTab(tab.id, method === 'credit', cash),
+              cash > 0 ? `Comanda paga. ${formatCurrency(cash)} no caixa.` : 'Comanda paga com crédito da loja.',
+              'Não foi possível confirmar o pagamento. Se a comanda continuar em Fechadas, nada foi cobrado: tente de novo.',
             )}
             className={buttonClass('primary', 'lg')}
           >
-            {busy ? 'Fechando…' : cash > 0 ? `Receber ${formatCurrency(cash)} e fechar` : 'Usar crédito e fechar'}
+            {busy ? 'Aguarde…' : cash > 0 ? `Receber ${formatCurrency(cash)}` : 'Pagar com crédito'}
           </button>
-          <button type="button" disabled={busy} onClick={() => { setError(''); setStep('items'); }} className={`${buttonClass('quiet')} w-full`}>Voltar aos itens</button>
+          <button type="button" disabled={busy} onClick={() => setStatus('open')} className={`${buttonClass('quiet')} w-full`}>Reabrir comanda</button>
         </div>
       </div>
     );
@@ -181,7 +196,7 @@ function TabContent({ tab, items, balance, onChanged, onFinished, busy, setBusy 
           <div className="flex items-center gap-2">
             <p className="flex-1 min-w-0"><span className="block text-xs text-muted">Total</span><span className="block text-xl font-bold">{formatCurrency(total)}</span></p>
             <button type="button" onClick={() => setConfirmCancel(true)} aria-label="Excluir comanda" title="Excluir comanda" className={`${iconButtonClass} hover:text-rose-300!`}><Icon name="fa-trash" /></button>
-            <button type="button" disabled={tab.lines.length === 0 || pending > 0} onClick={() => { setError(''); setStep('pay'); }} className={buttonClass()}>Fechar conta</button>
+            <button type="button" disabled={busy || tab.lines.length === 0 || pending > 0} onClick={() => setStatus('closed')} className={buttonClass()}>Fechar conta</button>
           </div>
         )}
       </div>

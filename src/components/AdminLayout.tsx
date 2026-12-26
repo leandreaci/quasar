@@ -25,6 +25,7 @@ export default function AdminLayout() {
     if (path.startsWith('/torneios/')) return 'Detalhes do torneio';
     if (path.startsWith('/torneios')) return 'Torneios';
     if (path.startsWith('/estoque')) return 'Estoque Conveniência';
+    if (path.startsWith('/comandas')) return 'Comandas';
     if (path.startsWith('/tarefas')) return 'Tarefas';
     if (path.startsWith('/clientes')) return 'Clientes';
     if (path.startsWith('/usuarios')) return 'Usuários';
@@ -80,6 +81,7 @@ export default function AdminLayout() {
 
         <nav className="flex-1 min-h-0 overflow-y-auto px-3 py-4 space-y-1" aria-label="Principal">
           <MenuLink to="/" end icon="fa-house">Dashboard</MenuLink>
+          <MenuLink to="/comandas" icon="fa-receipt">Comandas</MenuLink>
           <MenuLink to="/finance" icon="fa-wallet">Financeiro</MenuLink>
           <MenuLink to="/tarefas" icon="fa-list-check" badge={pendingTasks}>Tarefas</MenuLink>
           <p className="pt-6 pb-2 px-3 text-xs font-semibold text-faint">Gestão</p>

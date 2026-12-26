@@ -1,16 +1,11 @@
+import api from './api';
 import type { Task, TaskInput, TaskStatus } from '../types/task';
 import { localDay } from '../utils/format';
 
-/**
- * MOCK de tarefas: os dados ficam no localStorage deste navegador.
- * Quando a API tiver o endpoint, troque o corpo dos métodos por chamadas
- * `api.get/post/put/delete` com as mesmas assinaturas, como em userService.
- */
-export const TASKS_STORAGE_KEY = 'quasar_mock_tasks';
+const ENDPOINT = '/task';
 export const TASKS_CHANGED = 'quasar:tasks-changed';
-const MOCK_DELAY = 200;
 
-const wait = () => new Promise<void>((resolve) => setTimeout(resolve, MOCK_DELAY));
+type ApiTask = Omit<Task, 'id' | 'assigneeId' | 'completedOn'> & { id: number; assigneeId: number | null; completedOn: string | null };
 
 /** Rotina concluída em outro dia volta para "A fazer". */
 const renewDaily = (task: Task): Task =>
@@ -18,49 +13,45 @@ const renewDaily = (task: Task): Task =>
     ? { ...task, status: 'todo', completedOn: undefined }
     : task;
 
-// Dados corrompidos geram erro em vez de lista vazia, para que salvar não apague o que existe.
-const read = (): Task[] => (JSON.parse(localStorage.getItem(TASKS_STORAGE_KEY) ?? '[]') as Task[]).map(renewDaily);
+const toTask = (data: ApiTask): Task => renewDaily({
+  ...data,
+  id: String(data.id),
+  assigneeId: data.assigneeId === null ? undefined : String(data.assigneeId),
+  completedOn: data.completedOn ?? undefined,
+});
 
-const write = (tasks: Task[]) => {
-  localStorage.setItem(TASKS_STORAGE_KEY, JSON.stringify(tasks));
-  window.dispatchEvent(new Event(TASKS_CHANGED));
-};
-
-const patch = (id: string, changes: Partial<Task>) => {
-  const tasks = read();
-  if (!tasks.some((t) => t.id === id)) throw new Error('Tarefa não encontrada');
-  write(tasks.map((t) => (t.id === id ? { ...t, ...changes } : t)));
-};
+/** Avisa o quadro e o contador do menu. */
+const changed = () => window.dispatchEvent(new Event(TASKS_CHANGED));
 
 export const taskService = {
   async getTasks(): Promise<Task[]> {
-    await wait();
-    return read();
+    const response = await api.get<{ data: ApiTask[] }>(ENDPOINT);
+    return response.data.data.map(toTask);
   },
 
   async createTask(data: TaskInput): Promise<void> {
-    await wait();
-    write([...read(), { ...data, id: crypto.randomUUID(), status: 'todo', createdAt: new Date().toISOString() }]);
+    await api.post(ENDPOINT, data);
+    changed();
   },
 
   async updateTask(id: string, data: TaskInput): Promise<void> {
-    await wait();
-    patch(id, data);
+    await api.put(`${ENDPOINT}/${id}`, data);
+    changed();
   },
 
   async moveTask(id: string, status: TaskStatus): Promise<void> {
-    await wait();
-    patch(id, { status, completedOn: status === 'done' ? localDay() : undefined });
+    await api.put(`${ENDPOINT}/${id}/status`, { status, completedOn: status === 'done' ? localDay() : null });
+    changed();
   },
 
   async deleteTask(id: string): Promise<void> {
-    await wait();
-    write(read().filter((t) => t.id !== id));
+    await api.delete(`${ENDPOINT}/${id}`);
+    changed();
   },
 
   /** Remove as concluídas, menos as de rotina, que voltam amanhã. */
   async clearDone(): Promise<void> {
-    await wait();
-    write(read().filter((t) => t.status !== 'done' || t.daily));
+    await api.delete(`${ENDPOINT}/done`);
+    changed();
   },
 };

@@ -14,6 +14,9 @@ export interface StockItem {
   exitsQty: number;
 }
 
+/** Campos do cadastro; entradas e saídas mudam por movimento ou venda. */
+export type StockItemInput = Omit<StockItem, 'id' | 'entriesQty' | 'exitsQty'>;
+
 /** Item enriched with the computed columns of the sheet. */
 export interface StockItemWithMetrics extends StockItem {
   grossMargin: number;       // Preço Venda - Custo

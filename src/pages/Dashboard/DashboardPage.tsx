@@ -77,6 +77,7 @@ export default function DashboardPage() {
             <PanelHeading title="No balcão" />
             <div className="mt-4 space-y-2">
               <Link to="/estoque" className={buttonClass('primary', 'lg')}><Icon name="fa-cart-shopping" />Vender da conveniência</Link>
+              <Link to="/comandas" className={`${buttonClass('secondary')} w-full`}><Icon name="fa-receipt" />Comandas</Link>
               <button type="button" onClick={() => setCreating(true)} className={`${buttonClass('secondary')} w-full`}><Icon name="fa-plus" />Nova transação</button>
               <Link to="/torneios" className={`${buttonClass('secondary')} w-full`}><Icon name="fa-trophy" />Torneios</Link>
             </div>

@@ -3,7 +3,7 @@ import { useForm, type Resolver } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as yup from 'yup';
 import { stockService } from '../../services/stockService';
-import { financeService } from '../../services/financeService';
+import { apiMessage } from '../../services/api';
 import { formatCurrency } from '../../utils/format';
 import { STOCK_CATEGORIES, type StockCategory, type StockItemWithMetrics } from '../../types/stock';
 import { useToast } from '../../hooks/useToast';
@@ -106,20 +106,13 @@ export default function StockPage() {
     setSaving(true);
     try {
       await stockService.registerSale(saleRows.map(({ id, qty }) => ({ id, qty })));
-      try {
-        const categories = await financeService.getCategories();
-        const category = categories.find((c) => /conveni/i.test(c.name)) ?? categories.find((c) => /outros/i.test(c.name)) ?? categories[0];
-        const description = `Conveniência: ${saleRows.map((l) => `${l.qty}× ${l.item.name}`).join(', ')}`;
-        await financeService.addTransaction({ description, amount: saleTotal, type: 'income', categoryId: category?.id });
-        showToast(`Venda de ${formatCurrency(saleTotal)} lançada no caixa.`);
-      } catch (e) {
-        console.error('Error posting sale to finance:', e);
-        showToast('Estoque atualizado, mas o lançamento no caixa falhou. Registre a entrada em Financeiro.', 'error');
-      }
+      showToast(`Venda de ${formatCurrency(saleTotal)} lançada no caixa.`);
       clearSale();
       refresh();
     } catch (e) {
-      showToast(e instanceof Error ? e.message : 'Não foi possível registrar a venda.', 'error');
+      console.error('Error registering sale:', e);
+      showToast(apiMessage(e, 'Não foi possível confirmar a venda. Confira o Estoque antes de tentar de novo.'), 'error');
+      refresh();
     } finally {
       setSaving(false);
     }
@@ -154,7 +147,7 @@ export default function StockPage() {
         await stockService.updateItem(editingItem.id, data);
         showToast('Alterações salvas.');
       } else {
-        await stockService.createItem({ ...data, entriesQty: 0, exitsQty: 0 });
+        await stockService.createItem(data);
         showToast('Item cadastrado.');
       }
       closeForm();
@@ -193,7 +186,7 @@ export default function StockPage() {
       setRestock(null);
       refresh();
     } catch (e) {
-      showToast(e instanceof Error ? e.message : 'Não foi possível registrar a entrada.', 'error');
+      showToast(apiMessage(e, 'Não foi possível registrar a entrada.'), 'error');
     }
   };
 

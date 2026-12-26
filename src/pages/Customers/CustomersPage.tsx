@@ -1,30 +1,28 @@
 import { useState, useEffect, useMemo } from 'react';
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
+import { apiMessage } from '../../services/api';
 import { customerService } from '../../services/customerService';
 import { customerSchema } from '../../schemas/customerSchema';
-import type { Customer } from '../../types/customer';
-import { formatPhone, onlyDigits } from '../../utils/format';
+import type { Customer, CustomerInput } from '../../types/customer';
+import { formatCurrency, formatPhone, normalizeText, onlyDigits } from '../../utils/format';
 import { useToast } from '../../hooks/useToast';
 import { EmptyState, Field, FieldError, Icon, ListSkeleton, LoadError, PageHeader, Stat, Stats, Toast } from '../../components/ui';
 import Modal from '../../components/ui/Modal';
 import { buttonClass, iconButtonClass, inputClass, linkClass } from '../../components/ui/styles';
+import CreditModal from './CreditModal';
 
-type CustomerFormData = Omit<Customer, 'id'>;
-
-const EMPTY_FORM: CustomerFormData = { name: '', phone: '', address: '' };
-
-/** Ignora acentos e maiúsculas: "jose" encontra "José". */
-const normalize = (text: string) => text.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
+const EMPTY_FORM: CustomerInput = { name: '', phone: '', address: '' };
 
 const matches = (customer: Customer, search: string) => {
-  const term = normalize(search.trim());
+  const term = normalizeText(search.trim());
   const digits = onlyDigits(search);
-  return normalize(`${customer.name} ${customer.address}`).includes(term) || (digits !== '' && customer.phone.includes(digits));
+  return normalizeText(`${customer.name} ${customer.address}`).includes(term) || (digits !== '' && customer.phone.includes(digits));
 };
 
 export default function CustomersPage() {
   const [customers, setCustomers] = useState<Customer[]>([]);
+  const [creditFor, setCreditFor] = useState<Customer | null>(null);
   const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading');
   const [reloadKey, setReloadKey] = useState(0);
   const [searchTerm, setSearchTerm] = useState('');
@@ -71,7 +69,7 @@ export default function CustomersPage() {
     if (!saving) setFormOpen(false);
   };
 
-  const onSubmit = async (form: CustomerFormData) => {
+  const onSubmit = async (form: CustomerInput) => {
     const data = { ...form, phone: onlyDigits(form.phone) };
     setSaving(true);
     setSaveError(false);
@@ -100,7 +98,7 @@ export default function CustomersPage() {
       reload();
     } catch (e) {
       console.error('Error deleting customer:', e);
-      showToast('Não foi possível excluir o cliente.', 'error');
+      showToast(apiMessage(e, 'Não foi possível excluir o cliente.'), 'error');
     } finally {
       setConfirmDelete(null);
     }
@@ -139,10 +137,13 @@ export default function CustomersPage() {
           <ul className="divide-y divide-line-soft border-y border-line">
             {filtered.map((customer) => (
               <li key={customer.id} className="flex flex-wrap items-center gap-x-4 gap-y-2 py-3 px-2">
-                <div className="flex-1 min-w-0 md:grid md:grid-cols-[minmax(0,1fr)_10rem_minmax(0,1.4fr)] md:items-center md:gap-6">
+                <div className="flex-1 min-w-0 md:grid md:grid-cols-2 xl:grid-cols-[minmax(0,1fr)_9rem_minmax(0,1.3fr)_11rem] md:items-center md:gap-x-6">
                   <p className="font-semibold break-words">{customer.name}</p>
                   <a href={`tel:+55${customer.phone}`} className={linkClass}>{formatPhone(customer.phone)}</a>
                   <p className="text-sm text-muted break-words">{customer.address || 'Sem endereço'}</p>
+                  <button type="button" onClick={() => setCreditFor(customer)} aria-label={`Crédito de ${customer.name}`} className={`${linkClass} justify-self-start`}>
+                    {customer.credit > 0 ? `${formatCurrency(customer.credit)} de crédito` : 'Adicionar crédito'}
+                  </button>
                 </div>
                 {confirmDelete === customer.id ? (
                   <div className="grid grid-cols-2 gap-2 w-full sm:flex sm:w-auto">
@@ -160,6 +161,8 @@ export default function CustomersPage() {
           </ul>
         )}
       </section>
+
+      <CreditModal customer={creditFor} onClose={() => setCreditFor(null)} onSaved={(message) => { setCreditFor(null); showToast(message); reload(); }} />
 
       <Modal open={formOpen} onClose={closeForm} title={editing ? 'Editar cliente' : 'Novo cliente'} description={editing?.name} keepOnOutsideClick>
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>

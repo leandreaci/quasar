@@ -1,9 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { TASKS_CHANGED, TASKS_STORAGE_KEY, taskService } from '../services/taskService';
+import { TASKS_CHANGED, taskService } from '../services/taskService';
 import type { Task, TaskStatus } from '../types/task';
 import { localDay } from '../utils/format';
 
-/** Tarefas sempre atualizadas: mudanças nesta tela, em outras abas e na virada do dia. */
+const REFRESH_INTERVAL = 60_000;
+
+/** Tarefas atualizadas a cada mudança nesta tela e, a cada minuto, com o que a equipe mudou. */
 export function useTasks() {
   const [tasks, setTasks] = useState<Task[]>([]);
   const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading');
@@ -23,37 +25,34 @@ export function useTasks() {
       })
       .catch((e) => {
         console.error('Error fetching tasks:', e);
-        if (active) setStatus('error');
+        // Uma falha na atualização automática não apaga o quadro que já está na tela.
+        if (active) setStatus((s) => (s === 'ready' ? s : 'error'));
       });
     return () => { active = false; };
   }, [reloadKey]);
 
   useEffect(() => {
-    let day = localDay();
-    const onStorage = (e: StorageEvent) => { if (e.key === TASKS_STORAGE_KEY) reload(); };
-    const checkDay = () => {
-      if (day === localDay()) return;
-      day = localDay();
-      reload();
-    };
-    const timer = setInterval(checkDay, 60_000);
+    const refresh = () => { if (document.visibilityState === 'visible') reload(); };
+    const timer = setInterval(refresh, REFRESH_INTERVAL);
     window.addEventListener(TASKS_CHANGED, reload);
-    window.addEventListener('storage', onStorage);
-    document.addEventListener('visibilitychange', checkDay);
+    document.addEventListener('visibilitychange', refresh);
     return () => {
       clearInterval(timer);
       window.removeEventListener(TASKS_CHANGED, reload);
-      window.removeEventListener('storage', onStorage);
-      document.removeEventListener('visibilitychange', checkDay);
+      document.removeEventListener('visibilitychange', refresh);
     };
   }, [reload]);
 
-  /** Move na tela na hora e salva em seguida; se falhar, a releitura desfaz. */
+  /** Move na tela na hora e salva em seguida; se falhar, volta para onde estava. */
   const moveTask = async (id: string, next: TaskStatus) => {
+    const previous = tasks.find((t) => t.id === id);
     setTasks((prev) => prev.map((t) => (t.id === id ? { ...t, status: next, completedOn: next === 'done' ? localDay() : undefined } : t)));
     pendingMoves.current += 1;
     try {
       await taskService.moveTask(id, next);
+    } catch (e) {
+      if (previous) setTasks((prev) => prev.map((t) => (t.id === id ? previous : t)));
+      throw e;
     } finally {
       pendingMoves.current -= 1;
       reload();

@@ -27,6 +27,12 @@ export const formatCurrency = (value: number): string => {
   return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(value);
 };
 
+/** Avoids float leftovers such as 0.30000000000000004. */
+export const roundMoney = (value: number): number => Math.round(value * 100) / 100;
+
+/** Lowercase without accents, so "jose" finds "José". */
+export const normalizeText = (text: string): string => text.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
+
 export const onlyDigits = (value: string): string => value.replace(/\D/g, '');
 
 /**

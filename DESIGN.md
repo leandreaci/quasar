@@ -100,7 +100,7 @@ Controles com 12px, painéis com 16px, botões de ícone com 8px. O **selo serri
 Ficam em `src/components/ui/`; as classes, em `styles.ts`.
 - **Botões** (`buttonClass`): `primary`, `secondary`, `quiet`, `danger`; tamanhos `sm` 40px, `md` 44px, `lg` 48px. Botão só com ícone: `iconButtonClass`, 40px e `aria-label`.
 - **Campos** (`Field`, `inputClass`): rótulo acima; a mensagem de erro substitui a dica.
-- **Popup** (`Modal`): vender, lançar transação, cadastrar ou editar item e usuário e registrar entrada. Formulários longos usam `keepOnOutsideClick` para não perder o que foi digitado; `data-autofocus` marca o campo que recebe o foco.
+- **Popup** (`Modal`): comanda, crédito do cliente, vender, lançar transação, cadastrar ou editar item e usuário e registrar entrada. Formulários longos usam `keepOnOutsideClick` para não perder o que foi digitado; `data-autofocus` marca o campo que recebe o foco.
 - **Painel** (`SealedPanel`), **cabeçalho** (`PageHeader` com `Stats`), **alternância** (`Segmented`).
 - **Quadro** (Tarefas): colunas em Superfície, cartões em Elevado. Todo movimento por arrastar tem um botão equivalente, para toque e teclado.
 - **Estados:** `ListSkeleton`, `EmptyState`, `LoadError` (com "Tentar de novo") e `Toast` (`useToast`).

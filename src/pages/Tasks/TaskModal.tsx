@@ -87,7 +87,7 @@ function TaskForm({ task, users, onClose, onSaved }: Pick<TaskModalProps, 'task'
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-5" noValidate>
       <Field label="Tarefa" error={errors.title?.message}>
-        <input type="text" data-autofocus autoComplete="off" placeholder="Ex.: Cadastrar cartas novas" {...register('title')} aria-invalid={!!errors.title} className={inputClass(!!errors.title)} />
+        <input type="text" data-autofocus autoFocus autoComplete="off" placeholder="Ex.: Cadastrar cartas novas" {...register('title')} aria-invalid={!!errors.title} className={inputClass(!!errors.title)} />
       </Field>
       <Field label="Responsável" error={errors.assigneeId?.message} hint={users.length === 0 ? 'Cadastre alguém em Usuários primeiro.' : undefined}>
         <select {...register('assigneeId')} aria-invalid={!!errors.assigneeId} className={inputClass(!!errors.assigneeId)}>

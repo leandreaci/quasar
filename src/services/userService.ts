@@ -1,29 +1,11 @@
-import api from './api';
+import api, { getAllPages } from './api';
 import type { SystemUser } from '../types/user';
 
 const ENDPOINT = '/user';
 
 export const userService = {
   async getUsers(): Promise<SystemUser[]> {
-    const response = await api.get<SystemUser[]>(ENDPOINT);
-    let data = response.data;
-
-    // Safety fallback just like other services
-    if (data && !Array.isArray(data)) {
-      const obj = data as Record<string, unknown>;
-      if (Array.isArray(obj.data)) {
-        data = obj.data as SystemUser[];
-      } else if (Array.isArray(obj.users)) {
-        data = obj.users as SystemUser[];
-      } else {
-        console.error('getUsers: response.data is not an array', data);
-        data = [];
-      }
-    } else if (!data) {
-      data = [];
-    }
-
-    return data as SystemUser[];
+    return getAllPages<SystemUser>(ENDPOINT);
   },
 
   async getUserById(id: string): Promise<SystemUser> {

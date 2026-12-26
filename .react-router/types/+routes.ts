@@ -34,6 +34,9 @@ type Pages = {
   "/estoque": {
     params: {};
   };
+  "/comandas": {
+    params: {};
+  };
   "/tarefas": {
     params: {};
   };
@@ -48,7 +51,7 @@ type Pages = {
 type RouteFiles = {
   "root.tsx": {
     id: "root";
-    page: "/" | "/login" | "/finance" | "/finance/categories" | "/torneios" | "/torneios/:id" | "/estoque" | "/tarefas" | "/clientes" | "/usuarios";
+    page: "/" | "/login" | "/finance" | "/finance/categories" | "/torneios" | "/torneios/:id" | "/estoque" | "/comandas" | "/tarefas" | "/clientes" | "/usuarios";
   };
   "pages/Auth/LoginPage.tsx": {
     id: "pages/Auth/LoginPage";
@@ -56,7 +59,7 @@ type RouteFiles = {
   };
   "components/AdminLayout.tsx": {
     id: "components/AdminLayout";
-    page: "/" | "/finance" | "/finance/categories" | "/torneios" | "/torneios/:id" | "/estoque" | "/tarefas" | "/clientes" | "/usuarios";
+    page: "/" | "/finance" | "/finance/categories" | "/torneios" | "/torneios/:id" | "/estoque" | "/comandas" | "/tarefas" | "/clientes" | "/usuarios";
   };
   "pages/Dashboard/DashboardPage.tsx": {
     id: "pages/Dashboard/DashboardPage";
@@ -82,6 +85,10 @@ type RouteFiles = {
     id: "pages/Stock/StockPage";
     page: "/estoque";
   };
+  "pages/Tabs/TabsPage.tsx": {
+    id: "pages/Tabs/TabsPage";
+    page: "/comandas";
+  };
   "pages/Tasks/TasksPage.tsx": {
     id: "pages/Tasks/TasksPage";
     page: "/tarefas";
@@ -106,6 +113,7 @@ type RouteModules = {
   "pages/Tournaments/TournamentsPage": typeof import("./src/pages/Tournaments/TournamentsPage.tsx");
   "pages/Tournaments/TournamentDetailsPage": typeof import("./src/pages/Tournaments/TournamentDetailsPage.tsx");
   "pages/Stock/StockPage": typeof import("./src/pages/Stock/StockPage.tsx");
+  "pages/Tabs/TabsPage": typeof import("./src/pages/Tabs/TabsPage.tsx");
   "pages/Tasks/TasksPage": typeof import("./src/pages/Tasks/TasksPage.tsx");
   "pages/Customers/CustomersPage": typeof import("./src/pages/Customers/CustomersPage.tsx");
   "pages/Users/UsersPage": typeof import("./src/pages/Users/UsersPage.tsx");

@@ -8,7 +8,7 @@ export interface Task {
   daily: boolean;
   /** Dia do lembrete, em AAAA-MM-DD. Vazio quando não há data ou é diária. */
   dueDate: string;
-  /** Id do usuário responsável. Ausente só em tarefas criadas antes deste campo. */
+  /** Id do usuário responsável. Ausente quando o usuário foi excluído. */
   assigneeId?: string;
   createdAt: string;
   /** Dia da conclusão, em AAAA-MM-DD. */

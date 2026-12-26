@@ -1,0 +1,10 @@
+import * as yup from 'yup';
+import { onlyDigits } from '../utils/format';
+
+export const customerSchema = yup.object({
+  name: yup.string().trim().required('Informe o nome').min(3, 'Use pelo menos 3 caracteres'),
+  phone: yup.string()
+    .required('Informe o telefone')
+    .test('phone', 'Informe o DDD e o número completo', (value) => [10, 11].includes(onlyDigits(value ?? '').length)),
+  address: yup.string().trim().default(''),
+}).required();

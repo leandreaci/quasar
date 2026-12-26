@@ -9,6 +9,8 @@ export default [
     route("torneios", "pages/Tournaments/TournamentsPage.tsx"),
     route("torneios/:id", "pages/Tournaments/TournamentDetailsPage.tsx"),
     route("estoque", "pages/Stock/StockPage.tsx"),
+    route("tarefas", "pages/Tasks/TasksPage.tsx"),
+    route("clientes", "pages/Customers/CustomersPage.tsx"),
     route("usuarios", "pages/Users/UsersPage.tsx")
   ]),
 ] satisfies RouteConfig;

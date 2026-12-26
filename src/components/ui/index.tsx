@@ -137,7 +137,7 @@ export function ListSkeleton({ rows = 5, label }: { rows?: number; label: string
 
 export function Toast({ toast }: { toast: ToastState | null }) {
   return (
-    <div aria-live="polite" className="fixed top-20 inset-x-4 sm:left-auto sm:right-8 sm:max-w-md z-60 pointer-events-none">
+    <div aria-live="polite" className="fixed top-2 inset-x-4 sm:left-auto sm:right-8 sm:max-w-md z-60 pointer-events-none">
       {toast && (
         <p className={`px-4 py-3 rounded-xl bg-raised border text-sm font-semibold flex items-center gap-2.5 ${toast.type === 'success' ? 'border-emerald-500/40 text-emerald-300' : 'border-rose-500/40 text-rose-300'}`}>
           <Icon name={toast.type === 'success' ? 'fa-circle-check' : 'fa-circle-exclamation'} />

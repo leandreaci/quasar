@@ -2,11 +2,16 @@ import { useState, useEffect } from "react";
 import { NavLink, Outlet, useNavigate, useLocation } from "react-router";
 import { authService } from "../services/authService";
 import type { User } from "../types/auth";
+import { useTasks } from "../hooks/useTasks";
+import { localDay } from "../utils/format";
 
 export default function AdminLayout() {
   const navigate = useNavigate();
   const location = useLocation();
   const [currentUser] = useState<User | null>(() => authService.getCurrentUser());
+  const { tasks } = useTasks();
+  // Lembrete do menu: o que ainda falta hoje, incluindo atrasadas e sem data
+  const pendingTasks = tasks.filter((t) => t.status !== 'done' && (!t.dueDate || t.dueDate <= localDay())).length;
   // O menu mobile fica aberto apenas na rota em que foi aberto (fecha sozinho ao navegar)
   const [menuPath, setMenuPath] = useState<string | null>(null);
   const menuOpen = menuPath === location.pathname;
@@ -20,6 +25,8 @@ export default function AdminLayout() {
     if (path.startsWith('/torneios/')) return 'Detalhes do torneio';
     if (path.startsWith('/torneios')) return 'Torneios';
     if (path.startsWith('/estoque')) return 'Estoque Conveniência';
+    if (path.startsWith('/tarefas')) return 'Tarefas';
+    if (path.startsWith('/clientes')) return 'Clientes';
     if (path.startsWith('/usuarios')) return 'Usuários';
     return 'Dashboard';
   };
@@ -74,11 +81,12 @@ export default function AdminLayout() {
         <nav className="flex-1 min-h-0 overflow-y-auto px-3 py-4 space-y-1" aria-label="Principal">
           <MenuLink to="/" end icon="fa-house">Dashboard</MenuLink>
           <MenuLink to="/finance" icon="fa-wallet">Financeiro</MenuLink>
+          <MenuLink to="/tarefas" icon="fa-list-check" badge={pendingTasks}>Tarefas</MenuLink>
           <p className="pt-6 pb-2 px-3 text-xs font-semibold text-faint">Gestão</p>
           <MenuLink to="/estoque" icon="fa-box-open">Estoque</MenuLink>
           <MenuLink to="/torneios" icon="fa-trophy">Torneios</MenuLink>
           <MenuLink to="/usuarios" icon="fa-user-shield">Usuários</MenuLink>
-          <MenuLink to="/clientes" icon="fa-users" disabled>Clientes</MenuLink>
+          <MenuLink to="/clientes" icon="fa-users">Clientes</MenuLink>
         </nav>
 
         <div className="p-4 border-t border-line flex items-center justify-between gap-2">
@@ -137,17 +145,7 @@ export default function AdminLayout() {
   );
 }
 
-function MenuLink({ to, children, icon, end, disabled }: { to: string, children: React.ReactNode, icon: string, end?: boolean, disabled?: boolean }) {
-  if (disabled) {
-    return (
-      <div className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-faint/60 text-sm font-semibold cursor-not-allowed" aria-disabled="true">
-        <i className={`fa-solid ${icon} w-5 text-center`} aria-hidden="true"></i>
-        {children}
-        <span className="ml-auto text-xs text-faint">Em breve</span>
-      </div>
-    );
-  }
-
+function MenuLink({ to, children, icon, end, badge }: { to: string, children: React.ReactNode, icon: string, end?: boolean, badge?: number }) {
   return (
     <NavLink
       to={to}
@@ -161,6 +159,11 @@ function MenuLink({ to, children, icon, end, disabled }: { to: string, children:
     >
       <i className={`fa-solid ${icon} w-5 text-center`} aria-hidden="true"></i>
       {children}
+      {!!badge && (
+        <span className="ml-auto min-w-6 h-6 px-1.5 rounded-full bg-raised text-fg text-xs font-bold flex items-center justify-center">
+          {badge}<span className="sr-only"> pendentes para hoje</span>
+        </span>
+      )}
     </NavLink>
   );
 }

@@ -1,6 +1,8 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { taskService } from '../../services/taskService';
+import { userService } from '../../services/userService';
 import type { Task, TaskStatus } from '../../types/task';
+import type { SystemUser } from '../../types/user';
 import { localDay } from '../../utils/format';
 import { useTasks } from '../../hooks/useTasks';
 import { useToast } from '../../hooks/useToast';
@@ -28,6 +30,30 @@ export default function TasksPage() {
   const [overColumn, setOverColumn] = useState<TaskStatus | null>(null);
   const [confirmClear, setConfirmClear] = useState(false);
   const [announcement, setAnnouncement] = useState('');
+  const [users, setUsers] = useState<SystemUser[]>([]);
+  const [usersStatus, setUsersStatus] = useState<'loading' | 'ready' | 'error'>('loading');
+  const [usersKey, setUsersKey] = useState(0);
+
+  useEffect(() => {
+    let active = true;
+    userService.getUsers()
+      .then((data) => {
+        if (!active) return;
+        setUsers([...data].sort((a, b) => a.name.localeCompare(b.name, 'pt-BR')));
+        setUsersStatus('ready');
+      })
+      .catch((e) => {
+        console.error('Error fetching users:', e);
+        if (active) setUsersStatus('error');
+      });
+    return () => { active = false; };
+  }, [usersKey]);
+
+  const assigneeName = (task: Task) => {
+    if (!task.assigneeId) return 'Sem responsável';
+    if (usersStatus !== 'ready') return usersStatus === 'loading' ? 'Carregando…' : 'Responsável indisponível';
+    return users.find((u) => String(u.id) === task.assigneeId)?.name ?? 'Usuário excluído';
+  };
 
   const openModal = (task: Task | null) => {
     setEditing(task);
@@ -75,6 +101,9 @@ export default function TasksPage() {
       <TaskModal
         open={modalOpen}
         task={editing}
+        users={users}
+        usersStatus={usersStatus}
+        onRetryUsers={() => { setUsersStatus('loading'); setUsersKey((k) => k + 1); }}
         onClose={() => setModalOpen(false)}
         onSaved={(message) => { setModalOpen(false); showToast(message); }}
       />
@@ -127,6 +156,7 @@ export default function TasksPage() {
                       <TaskCard
                         key={task.id}
                         task={task}
+                        assignee={assigneeName(task)}
                         dragging={draggingId === task.id}
                         onDragStart={() => setDraggingId(task.id)}
                         onDragEnd={endDrag}

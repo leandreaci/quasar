@@ -2,10 +2,12 @@ import { useState } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import * as yup from 'yup';
+import { authService } from '../../services/authService';
 import { taskService } from '../../services/taskService';
 import type { Task } from '../../types/task';
+import type { SystemUser } from '../../types/user';
 import { localDay } from '../../utils/format';
-import { Field, FieldError } from '../../components/ui';
+import { Field, FieldError, LoadError } from '../../components/ui';
 import Modal from '../../components/ui/Modal';
 import { buttonClass, inputClass } from '../../components/ui/styles';
 
@@ -19,6 +21,7 @@ type When = (typeof WHEN)[number]['value'];
 
 const schema = yup.object({
   title: yup.string().trim().required('Escreva a tarefa').max(120, 'Use até 120 caracteres'),
+  assigneeId: yup.string().required('Escolha o responsável'),
   when: yup.string<When>().oneOf(['none', 'daily', 'date']).required(),
   dueDate: yup.string().default('').when('when', { is: 'date', then: (s) => s.required('Escolha o dia') }),
 }).required();
@@ -26,25 +29,40 @@ const schema = yup.object({
 interface TaskModalProps {
   open: boolean;
   task: Task | null;
+  users: SystemUser[];
+  usersStatus: 'loading' | 'ready' | 'error';
+  onRetryUsers: () => void;
   onClose: () => void;
   onSaved: (message: string) => void;
 }
 
-export default function TaskModal({ open, task, onClose, onSaved }: TaskModalProps) {
+export default function TaskModal({ open, onClose, usersStatus, onRetryUsers, ...form }: TaskModalProps) {
   return (
-    <Modal open={open} onClose={onClose} title={task ? 'Editar tarefa' : 'Nova tarefa'} keepOnOutsideClick>
-      <TaskForm task={task} onClose={onClose} onSaved={onSaved} />
+    <Modal open={open} onClose={onClose} title={form.task ? 'Editar tarefa' : 'Nova tarefa'} keepOnOutsideClick>
+      {usersStatus === 'loading' && <p role="status" className="py-8 text-center text-sm text-muted">Carregando usuários…</p>}
+      {usersStatus === 'error' && <LoadError message="Não foi possível carregar os usuários." onRetry={onRetryUsers} />}
+      {usersStatus === 'ready' && <TaskForm {...form} onClose={onClose} />}
     </Modal>
   );
 }
 
-function TaskForm({ task, onClose, onSaved }: Omit<TaskModalProps, 'open'>) {
+/** Mantém o responsável atual; em tarefa nova, sugere quem está logado. */
+function initialAssignee(task: Task | null, users: SystemUser[]): string {
+  const email = authService.getCurrentUser()?.email.toLowerCase();
+  const match = task
+    ? users.find((u) => String(u.id) === task.assigneeId)
+    : users.find((u) => u.email.toLowerCase() === email);
+  return match ? String(match.id) : '';
+}
+
+function TaskForm({ task, users, onClose, onSaved }: Pick<TaskModalProps, 'task' | 'users' | 'onClose' | 'onSaved'>) {
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState(false);
   const { register, handleSubmit, control, formState: { errors } } = useForm({
     resolver: yupResolver(schema),
     defaultValues: {
       title: task?.title ?? '',
+      assigneeId: initialAssignee(task, users),
       when: (task?.daily ? 'daily' : task?.dueDate ? 'date' : 'none') as When,
       dueDate: task?.dueDate || localDay(),
     },
@@ -52,7 +70,7 @@ function TaskForm({ task, onClose, onSaved }: Omit<TaskModalProps, 'open'>) {
   const when = useWatch({ name: 'when', control });
 
   const onSubmit = async (form: yup.InferType<typeof schema>) => {
-    const data = { title: form.title, daily: form.when === 'daily', dueDate: form.when === 'date' ? form.dueDate : '' };
+    const data = { title: form.title, assigneeId: form.assigneeId, daily: form.when === 'daily', dueDate: form.when === 'date' ? form.dueDate : '' };
     setSaving(true);
     setSaveError(false);
     try {
@@ -70,6 +88,12 @@ function TaskForm({ task, onClose, onSaved }: Omit<TaskModalProps, 'open'>) {
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-5" noValidate>
       <Field label="Tarefa" error={errors.title?.message}>
         <input type="text" data-autofocus autoComplete="off" placeholder="Ex.: Cadastrar cartas novas" {...register('title')} aria-invalid={!!errors.title} className={inputClass(!!errors.title)} />
+      </Field>
+      <Field label="Responsável" error={errors.assigneeId?.message} hint={users.length === 0 ? 'Cadastre alguém em Usuários primeiro.' : undefined}>
+        <select {...register('assigneeId')} aria-invalid={!!errors.assigneeId} className={inputClass(!!errors.assigneeId)}>
+          <option value="">Escolha um usuário</option>
+          {users.map((u) => <option key={u.id} value={String(u.id)}>{u.name}</option>)}
+        </select>
       </Field>
       <fieldset>
         <legend className="text-sm font-semibold text-muted mb-1.5">Quando</legend>

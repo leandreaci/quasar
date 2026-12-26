@@ -23,6 +23,7 @@ function dueInfo(task: Task) {
 
 interface TaskCardProps {
   task: Task;
+  assignee: string;
   dragging: boolean;
   onDragStart: () => void;
   onDragEnd: () => void;
@@ -31,7 +32,7 @@ interface TaskCardProps {
   onDelete: () => void;
 }
 
-export default function TaskCard({ task, dragging, onDragStart, onDragEnd, onMove, onEdit, onDelete }: TaskCardProps) {
+export default function TaskCard({ task, assignee, dragging, onDragStart, onDragEnd, onMove, onEdit, onDelete }: TaskCardProps) {
   const [confirming, setConfirming] = useState(false);
   const due = dueInfo(task);
   const done = task.status === 'done';
@@ -48,11 +49,16 @@ export default function TaskCard({ task, dragging, onDragStart, onDragEnd, onMov
       className={`bg-raised rounded-xl p-3 cursor-grab active:cursor-grabbing transition-opacity ${dragging ? 'opacity-40' : ''}`}
     >
       <p className={`px-1 font-semibold break-words ${done ? 'text-muted line-through' : ''}`}>{task.title}</p>
-      {due && (
-        <p className={`px-1 mt-1 text-xs flex items-center gap-1.5 ${due.alert ? 'text-rare font-semibold' : 'text-muted'}`}>
-          <Icon name={due.icon} />{due.text}
+      <div className="px-1 mt-1 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted">
+        <p className="min-w-0 flex items-center gap-1.5">
+          <Icon name="fa-user" /><span className="sr-only">Responsável: </span><span className="min-w-0 break-words">{assignee}</span>
         </p>
-      )}
+        {due && (
+          <p className={`flex items-center gap-1.5 ${due.alert ? 'text-rare font-semibold' : ''}`}>
+            <Icon name={due.icon} />{due.text}
+          </p>
+        )}
+      </div>
       {confirming ? (
         <div className="mt-3 grid grid-cols-2 gap-2">
           <button type="button" onClick={onDelete} className={buttonClass('danger', 'sm')}>Excluir tarefa</button>

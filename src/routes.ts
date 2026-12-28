@@ -12,6 +12,7 @@ export default [
     route("comandas", "pages/Tabs/TabsPage.tsx"),
     route("tarefas", "pages/Tasks/TasksPage.tsx"),
     route("clientes", "pages/Customers/CustomersPage.tsx"),
-    route("usuarios", "pages/Users/UsersPage.tsx")
+    route("usuarios", "pages/Users/UsersPage.tsx"),
+    route("relatorios/fluxo-de-caixa", "pages/Reports/CashFlowPage.tsx")
   ]),
 ] satisfies RouteConfig;

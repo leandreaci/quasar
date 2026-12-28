@@ -29,6 +29,7 @@ export default function AdminLayout() {
     if (path.startsWith('/tarefas')) return 'Tarefas';
     if (path.startsWith('/clientes')) return 'Clientes';
     if (path.startsWith('/usuarios')) return 'Usuários';
+    if (path.startsWith('/relatorios/fluxo-de-caixa')) return 'Fluxo de caixa';
     return 'Dashboard';
   };
 
@@ -89,6 +90,8 @@ export default function AdminLayout() {
           <MenuLink to="/torneios" icon="fa-trophy">Torneios</MenuLink>
           <MenuLink to="/usuarios" icon="fa-user-shield">Usuários</MenuLink>
           <MenuLink to="/clientes" icon="fa-users">Clientes</MenuLink>
+          <p className="pt-6 pb-2 px-3 text-xs font-semibold text-faint">Relatórios</p>
+          <MenuLink to="/relatorios/fluxo-de-caixa" icon="fa-chart-column">Fluxo de caixa</MenuLink>
         </nav>
 
         <div className="p-4 border-t border-line flex items-center justify-between gap-2">

@@ -5,7 +5,7 @@ import * as yup from 'yup';
 import { stockService } from '../../services/stockService';
 import { apiMessage } from '../../services/api';
 import { formatCurrency } from '../../utils/format';
-import { STOCK_CATEGORIES, type StockCategory, type StockItemWithMetrics } from '../../types/stock';
+import { LOW_STOCK_THRESHOLD, STOCK_CATEGORIES, type StockCategory, type StockItemWithMetrics } from '../../types/stock';
 import { useToast } from '../../hooks/useToast';
 import { EmptyState, Field, Gem, Icon, ListSkeleton, LoadError, PageHeader, Stat, Stats, Toast } from '../../components/ui';
 import Modal from '../../components/ui/Modal';
@@ -28,7 +28,6 @@ interface StockFormData {
 }
 
 const EMPTY_FORM: StockFormData = { name: '', category: 'Bebidas', unitCost: 0, salePrice: 0, initialQty: 0 };
-const LOW_STOCK_THRESHOLD = 5;
 
 /** Faixas de margem expressas como raridade de carta. */
 const RARITIES = [

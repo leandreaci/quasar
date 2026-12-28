@@ -49,12 +49,15 @@ type Pages = {
   "/relatorios/fluxo-de-caixa": {
     params: {};
   };
+  "/relatorios/estoque-baixo": {
+    params: {};
+  };
 };
 
 type RouteFiles = {
   "root.tsx": {
     id: "root";
-    page: "/" | "/login" | "/finance" | "/finance/categories" | "/torneios" | "/torneios/:id" | "/estoque" | "/comandas" | "/tarefas" | "/clientes" | "/usuarios" | "/relatorios/fluxo-de-caixa";
+    page: "/" | "/login" | "/finance" | "/finance/categories" | "/torneios" | "/torneios/:id" | "/estoque" | "/comandas" | "/tarefas" | "/clientes" | "/usuarios" | "/relatorios/fluxo-de-caixa" | "/relatorios/estoque-baixo";
   };
   "pages/Auth/LoginPage.tsx": {
     id: "pages/Auth/LoginPage";
@@ -62,7 +65,7 @@ type RouteFiles = {
   };
   "components/AdminLayout.tsx": {
     id: "components/AdminLayout";
-    page: "/" | "/finance" | "/finance/categories" | "/torneios" | "/torneios/:id" | "/estoque" | "/comandas" | "/tarefas" | "/clientes" | "/usuarios" | "/relatorios/fluxo-de-caixa";
+    page: "/" | "/finance" | "/finance/categories" | "/torneios" | "/torneios/:id" | "/estoque" | "/comandas" | "/tarefas" | "/clientes" | "/usuarios" | "/relatorios/fluxo-de-caixa" | "/relatorios/estoque-baixo";
   };
   "pages/Dashboard/DashboardPage.tsx": {
     id: "pages/Dashboard/DashboardPage";
@@ -108,6 +111,10 @@ type RouteFiles = {
     id: "pages/Reports/CashFlowPage";
     page: "/relatorios/fluxo-de-caixa";
   };
+  "pages/Reports/LowStockPage.tsx": {
+    id: "pages/Reports/LowStockPage";
+    page: "/relatorios/estoque-baixo";
+  };
 };
 
 type RouteModules = {
@@ -125,4 +132,5 @@ type RouteModules = {
   "pages/Customers/CustomersPage": typeof import("./src/pages/Customers/CustomersPage.tsx");
   "pages/Users/UsersPage": typeof import("./src/pages/Users/UsersPage.tsx");
   "pages/Reports/CashFlowPage": typeof import("./src/pages/Reports/CashFlowPage.tsx");
+  "pages/Reports/LowStockPage": typeof import("./src/pages/Reports/LowStockPage.tsx");
 };

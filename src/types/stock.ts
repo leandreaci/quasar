@@ -2,6 +2,9 @@ export type StockCategory = 'Bebidas' | 'Acessórios' | 'Alimentos' | 'Suplement
 
 export const STOCK_CATEGORIES: StockCategory[] = ['Bebidas', 'Acessórios', 'Alimentos', 'Suplementos', 'Outros'];
 
+/** Com esta quantidade ou menos, o item conta como estoque baixo. */
+export const LOW_STOCK_THRESHOLD = 5;
+
 /** Item persisted in the backend (mirrors ESTOQUE_CONVENIENCIA sheet inputs). */
 export interface StockItem {
   id: string;

@@ -8,10 +8,10 @@
 | **Tipo** | feat |
 
 ## Resumo
-O comando `imap:import-withdrawals` lê por IMAP os e-mails "Saque realizado" e lança cada saque como entrada no caixa, a cada 10 minutos.
+O comando `imap:import-withdrawals` lê por IMAP os e-mails "Saque realizado" e lança cada saque como saída no caixa, a cada 10 minutos.
 
 ## Regras de negócio
-- Só saques. E-mails de pedido são ignorados: o dinheiro deles chega no saque.
+- Só saques, lançados como saída. E-mails de pedido são ignorados.
 - O número da transação é único em `withdrawals`: o mesmo saque nunca entra duas vezes.
 - Saque já lançado à mão é vinculado, sem novo lançamento: mesmo valor, até 3 dias de diferença e descrição com "saque", "liga" ou o número.
 - Só aceita o remetente de `MAIL_WITHDRAWAL_FROM` e recusa e-mail reprovado no DMARC.

@@ -52,12 +52,15 @@ type Pages = {
   "/relatorios/estoque-baixo": {
     params: {};
   };
+  "/relatorios/comandas": {
+    params: {};
+  };
 };
 
 type RouteFiles = {
   "root.tsx": {
     id: "root";
-    page: "/" | "/login" | "/finance" | "/finance/categories" | "/torneios" | "/torneios/:id" | "/estoque" | "/comandas" | "/tarefas" | "/clientes" | "/usuarios" | "/relatorios/fluxo-de-caixa" | "/relatorios/estoque-baixo";
+    page: "/" | "/login" | "/finance" | "/finance/categories" | "/torneios" | "/torneios/:id" | "/estoque" | "/comandas" | "/tarefas" | "/clientes" | "/usuarios" | "/relatorios/fluxo-de-caixa" | "/relatorios/estoque-baixo" | "/relatorios/comandas";
   };
   "pages/Auth/LoginPage.tsx": {
     id: "pages/Auth/LoginPage";
@@ -65,7 +68,7 @@ type RouteFiles = {
   };
   "components/AdminLayout.tsx": {
     id: "components/AdminLayout";
-    page: "/" | "/finance" | "/finance/categories" | "/torneios" | "/torneios/:id" | "/estoque" | "/comandas" | "/tarefas" | "/clientes" | "/usuarios" | "/relatorios/fluxo-de-caixa" | "/relatorios/estoque-baixo";
+    page: "/" | "/finance" | "/finance/categories" | "/torneios" | "/torneios/:id" | "/estoque" | "/comandas" | "/tarefas" | "/clientes" | "/usuarios" | "/relatorios/fluxo-de-caixa" | "/relatorios/estoque-baixo" | "/relatorios/comandas";
   };
   "pages/Dashboard/DashboardPage.tsx": {
     id: "pages/Dashboard/DashboardPage";
@@ -115,6 +118,10 @@ type RouteFiles = {
     id: "pages/Reports/LowStockPage";
     page: "/relatorios/estoque-baixo";
   };
+  "pages/Reports/TabsReportPage.tsx": {
+    id: "pages/Reports/TabsReportPage";
+    page: "/relatorios/comandas";
+  };
 };
 
 type RouteModules = {
@@ -133,4 +140,5 @@ type RouteModules = {
   "pages/Users/UsersPage": typeof import("./src/pages/Users/UsersPage.tsx");
   "pages/Reports/CashFlowPage": typeof import("./src/pages/Reports/CashFlowPage.tsx");
   "pages/Reports/LowStockPage": typeof import("./src/pages/Reports/LowStockPage.tsx");
+  "pages/Reports/TabsReportPage": typeof import("./src/pages/Reports/TabsReportPage.tsx");
 };

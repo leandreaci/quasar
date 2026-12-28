@@ -2,34 +2,17 @@ import { Area, AreaChart, Bar, BarChart, CartesianGrid, ReferenceLine, Responsiv
 import type { CashFlow, CashFlowPoint } from '../../types/report';
 import { formatCurrency } from '../../utils/format';
 import { pointLabel, roundTicks, signedCurrency } from './cashFlowFormat';
+import { axisTick, compact, margin } from './chartStyle';
+import TooltipBox from './TooltipBox';
 
 /** Par validado para daltonismo sobre o fundo Tinta; o lado do zero também separa os dois. */
 const INCOME = 'var(--color-emerald-500)';
 const EXPENSE = 'var(--color-rose-600)';
 const BALANCE = 'var(--color-fg)';
 
-const compact = new Intl.NumberFormat('pt-BR', { notation: 'compact', maximumFractionDigits: 1 });
-const axisTick = { fill: 'var(--color-muted)', fontSize: 12 };
-const margin = { top: 8, right: 8, bottom: 0, left: 0 };
-
 interface TooltipProps {
   active?: boolean;
   payload?: readonly { payload?: CashFlowPoint }[];
-}
-
-function TooltipBox({ point, rows }: { point: CashFlowPoint; rows: { label: string; value: string; color?: string }[] }) {
-  return (
-    <div className="rounded-xl border border-line bg-raised px-3 py-2.5 text-sm">
-      <p className="text-xs text-muted mb-1.5">{pointLabel(point.date, 'long')}</p>
-      {rows.map((r) => (
-        <p key={r.label} className="flex items-center gap-2">
-          <span className="h-0.5 w-3 rounded-full" style={{ background: r.color }} />
-          <span className="text-muted">{r.label}</span>
-          <span className="ml-auto pl-4 font-semibold">{r.value}</span>
-        </p>
-      ))}
-    </div>
-  );
 }
 
 function FlowTooltip({ active, payload }: TooltipProps) {
@@ -37,7 +20,7 @@ function FlowTooltip({ active, payload }: TooltipProps) {
   if (!active || !point) return null;
   return (
     <TooltipBox
-      point={point}
+      title={pointLabel(point.date, 'long')}
       rows={[
         { label: 'Entradas', value: formatCurrency(point.incomes), color: INCOME },
         { label: 'Saídas', value: formatCurrency(point.expenses), color: EXPENSE },
@@ -50,7 +33,7 @@ function FlowTooltip({ active, payload }: TooltipProps) {
 function BalanceTooltip({ active, payload }: TooltipProps) {
   const point = payload?.[0]?.payload;
   if (!active || !point) return null;
-  return <TooltipBox point={point} rows={[{ label: 'Saldo', value: formatCurrency(point.balance), color: BALANCE }]} />;
+  return <TooltipBox title={pointLabel(point.date, 'long')} rows={[{ label: 'Saldo', value: formatCurrency(point.balance), color: BALANCE }]} />;
 }
 
 function LegendKey({ color, children }: { color: string; children: string }) {

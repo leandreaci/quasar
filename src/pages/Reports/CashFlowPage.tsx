@@ -1,52 +1,24 @@
 import { useEffect, useMemo, useState } from 'react';
 import { reportService } from '../../services/reportService';
 import type { CashFlow } from '../../types/report';
-import { formatCurrency, localDay } from '../../utils/format';
-import { EmptyState, ListSkeleton, LoadError, PageHeader, Segmented, Stat, Stats } from '../../components/ui';
-import { inputClass } from '../../components/ui/styles';
+import { formatCurrency } from '../../utils/format';
+import { EmptyState, ListSkeleton, LoadError, PageHeader, Stat, Stats } from '../../components/ui';
 import CashFlowCharts from './CashFlowCharts';
 import CategoryTotals from './CategoryTotals';
 import { plain, pointLabel, signedCurrency, signedPlain } from './cashFlowFormat';
+import PeriodFilter from './PeriodFilter';
+import { periodError, presetPeriod, type Period } from './period';
 
-type Preset = 'month' | 'lastMonth' | 'year';
-
-const PRESET_OPTIONS = [
-  { value: 'month', label: 'Este mês' },
-  { value: 'lastMonth', label: 'Mês passado' },
-  { value: 'year', label: 'Este ano' },
-] as const;
-
-const presetPeriods = (): Record<Preset, { from: string; to: string }> => {
-  const now = new Date();
-  const [year, month] = [now.getFullYear(), now.getMonth()];
-  return {
-    month: { from: localDay(new Date(year, month, 1)), to: localDay(now) },
-    lastMonth: { from: localDay(new Date(year, month - 1, 1)), to: localDay(new Date(year, month, 0)) },
-    year: { from: localDay(new Date(year, 0, 1)), to: localDay(now) },
-  };
-};
-
-const MAX_YEARS = 5;
-
-/** Mesmas regras da API. Enquanto o ano é digitado, o campo passa por datas como 0002-01-01. */
-const periodError = (from: string, to: string): string | null => {
-  if (!from || !to) return 'Preencha as duas datas.';
-  if (from < '2000-01-01') return 'Confira o ano da data inicial.';
-  if (from > to) return 'A data inicial precisa vir antes da final.';
-  if (to > `${Number(from.slice(0, 4)) + MAX_YEARS}${from.slice(4)}`) return `Escolha um período de até ${MAX_YEARS} anos.`;
-  return null;
-};
+const PRESETS = ['month', 'lastMonth', 'year'] as const;
 
 export default function CashFlowPage() {
-  const [period, setPeriod] = useState(() => presetPeriods().month);
+  const [period, setPeriod] = useState(() => presetPeriod('month'));
   const [report, setReport] = useState<CashFlow | null>(null);
   const [failed, setFailed] = useState(false);
   const [reloadKey, setReloadKey] = useState(0);
 
   const { from, to } = period;
-  const error = periodError(from, to);
-  const presets = presetPeriods();
-  const preset = PRESET_OPTIONS.find((o) => presets[o.value].from === from && presets[o.value].to === to)?.value;
+  const error = periodError(period, { years: 5 });
   // O relatório na tela ainda é o do período anterior enquanto o novo não chega.
   const current = report?.from === from && report.to === to;
 
@@ -66,9 +38,9 @@ export default function CashFlowPage() {
     return () => { active = false; };
   }, [from, to, error, reloadKey]);
 
-  const changePeriod = (next: Partial<typeof period>) => {
+  const changePeriod = (next: Period) => {
     setFailed(false);
-    setPeriod((p) => ({ ...p, ...next }));
+    setPeriod(next);
   };
 
   const amount = (value?: number) => (current && !failed && value !== undefined ? formatCurrency(value) : '—');
@@ -78,22 +50,7 @@ export default function CashFlowPage() {
     <div className="max-w-7xl mx-auto space-y-8">
       <PageHeader title="Fluxo de caixa" description="Quanto entrou, quanto saiu e como o saldo mudou no período." />
 
-      <div>
-        <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-end gap-3">
-          <Segmented<Preset | ''> label="Período" value={preset ?? ''} options={PRESET_OPTIONS} onChange={(p) => p && changePeriod(presets[p])} />
-          <div className="grid grid-cols-2 max-[359px]:grid-cols-1 gap-3 sm:w-84">
-            <label>
-              <span className="block text-xs font-semibold text-muted mb-1.5">De</span>
-              <input type="date" value={from} onChange={(e) => changePeriod({ from: e.target.value })} aria-describedby={error ? 'period-error' : undefined} className={`${inputClass(!!error)} px-2.5!`} />
-            </label>
-            <label>
-              <span className="block text-xs font-semibold text-muted mb-1.5">Até</span>
-              <input type="date" value={to} onChange={(e) => changePeriod({ to: e.target.value })} aria-describedby={error ? 'period-error' : undefined} className={`${inputClass(!!error)} px-2.5!`} />
-            </label>
-          </div>
-        </div>
-        {error && <p id="period-error" role="alert" className="mt-2 text-sm text-rose-300">{error}</p>}
-      </div>
+      <PeriodFilter period={period} presets={PRESETS} error={error} onChange={changePeriod} />
 
       <Stats>
         <Stat label="Saldo no início">{amount(report?.openingBalance)}</Stat>

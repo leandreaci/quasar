@@ -32,6 +32,7 @@ O Quasar é o sistema interno da Void Store, uma loja de cards (TCG). É usado n
 | Relatórios: lista | `/relatorios` | Só navegação |
 | Relatórios: fluxo de caixa | `/relatorios/fluxo-de-caixa` | Na API |
 | Relatórios: comandas por dia | `/relatorios/comandas` | Na API |
+| Relatórios: projeções e ideias | `/relatorios/projecoes` | Na API |
 | Relatórios: estoque baixo | `/relatorios/estoque-baixo` | Na API |
 | Torneios | `/torneios` | **Não funciona com a API atual.** Só com `VITE_API_URL` apontando para o json-server (`npm run server`) |
 | Pedidos e saques por e-mail | sem tela | Comandos agendados no backend |
@@ -58,6 +59,7 @@ O Quasar é o sistema interno da Void Store, uma loja de cards (TCG). É usado n
 **Relatórios**
 - O fluxo de caixa é calculado na API (`ReportService`), por dia até 62 dias e por mês acima disso.
 - Comandas por dia: conta pelo dia do pagamento, no horário de São Paulo; período de até 92 dias.
+- Projeções e ideias (`ForecastService`): médias das últimas 12 semanas e regras fixas, sem IA. Exige 14 dias de histórico. Saques da LigaSegura não contam como gasto, mas reduzem o saldo.
 - Estoque baixo: item com 5 unidades ou menos (`LOW_STOCK_THRESHOLD`), a mesma regra da tela de Estoque.
 - Relatório novo: página em `src/pages/Reports/`, rota em `src/routes.ts`, título no `AdminLayout` e item na lista de `ReportsPage`.
 

@@ -18,7 +18,7 @@ export const plain = new Intl.NumberFormat('pt-BR', { minimumFractionDigits: 2, 
 const signed = (value: number, format: (v: number) => string): string => {
   const rounded = roundMoney(value);
   if (!rounded) return format(0);
-  return `${rounded > 0 ? '+' : '−'} ${format(Math.abs(rounded))}`;
+  return `${rounded > 0 ? '+' : '−'}\u00a0${format(Math.abs(rounded))}`;
 };
 
 export const signedCurrency = (value: number): string => signed(value, formatCurrency);

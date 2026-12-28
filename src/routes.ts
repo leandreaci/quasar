@@ -16,6 +16,7 @@ export default [
     route("relatorios", "pages/Reports/ReportsPage.tsx"),
     route("relatorios/fluxo-de-caixa", "pages/Reports/CashFlowPage.tsx"),
     route("relatorios/estoque-baixo", "pages/Reports/LowStockPage.tsx"),
-    route("relatorios/comandas", "pages/Reports/TabsReportPage.tsx")
+    route("relatorios/comandas", "pages/Reports/TabsReportPage.tsx"),
+    route("relatorios/projecoes", "pages/Reports/ForecastPage.tsx")
   ]),
 ] satisfies RouteConfig;

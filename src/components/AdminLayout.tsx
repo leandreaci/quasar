@@ -32,6 +32,7 @@ export default function AdminLayout() {
     if (path.startsWith('/relatorios/fluxo-de-caixa')) return 'Fluxo de caixa';
     if (path.startsWith('/relatorios/estoque-baixo')) return 'Estoque baixo';
     if (path.startsWith('/relatorios/comandas')) return 'Comandas por dia';
+    if (path.startsWith('/relatorios/projecoes')) return 'Projeções e ideias';
     if (path.startsWith('/relatorios')) return 'Relatórios';
     return 'Dashboard';
   };

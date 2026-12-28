@@ -58,3 +58,39 @@ export interface TabReport extends PaidTotals {
   /** Só os dias com comanda paga, do mais recente para o mais antigo */
   days: TabReportDay[];
 }
+
+export interface ForecastProjection {
+  days: number;
+  incomes: number;
+  /** Gastos da loja, sem os saques da LigaSegura */
+  expenses: number;
+  withdrawals: number;
+  result: number;
+  /** Faixa em que o resultado deve ficar em 8 de cada 10 vezes, se o ritmo não mudar */
+  resultLow: number;
+  resultHigh: number;
+  balance: number;
+}
+
+interface WeekdayAverage {
+  /** 0 é domingo */
+  weekday: number;
+  average: number;
+}
+
+export interface Forecast {
+  history: { days: number; minDays: number };
+  /** Vazio enquanto falta histórico */
+  projections: ForecastProjection[];
+  weekdays: { best: WeekdayAverage; worst: WeekdayAverage } | null;
+  stock: {
+    best: { id: number; name: string; profitPerMonth: number }[];
+    runningOut: { id: number; name: string; stock: number; daysLeft: number; profitPerMonth: number }[];
+    lowMargin: { id: number; name: string; margin: number; price: number; suggestedPrice: number; extraPerMonth: number | null }[];
+    idle: { count: number; value: number; items: { id: number; name: string; stock: number }[] };
+  };
+  /** Abertas ou fechadas há mais de um dia */
+  pendingTabs: { count: number; total: number };
+  customerCredit: { count: number; total: number };
+  inactiveCustomers: { count: number };
+}

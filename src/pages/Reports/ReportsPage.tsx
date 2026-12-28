@@ -6,6 +6,7 @@ const REPORTS = [
   { to: '/relatorios/fluxo-de-caixa', icon: 'fa-chart-column', title: 'Fluxo de caixa', description: 'Entradas, saídas e saldo no período, por dia e por categoria.' },
   { to: '/relatorios/comandas', icon: 'fa-calendar-day', title: 'Comandas por dia', description: 'Comandas pagas em cada dia, com itens e forma de pagamento.' },
   { to: '/relatorios/estoque-baixo', icon: 'fa-triangle-exclamation', title: 'Estoque baixo', description: 'Itens acabando ou esgotados e quanto custa repor.' },
+  { to: '/relatorios/projecoes', icon: 'fa-lightbulb', title: 'Projeções e ideias', description: 'Previsão do caixa e sugestões para vender mais e lucrar mais.' },
 ];
 
 export default function ReportsPage() {

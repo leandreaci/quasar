@@ -58,12 +58,15 @@ type Pages = {
   "/relatorios/comandas": {
     params: {};
   };
+  "/relatorios/projecoes": {
+    params: {};
+  };
 };
 
 type RouteFiles = {
   "root.tsx": {
     id: "root";
-    page: "/" | "/login" | "/finance" | "/finance/categories" | "/torneios" | "/torneios/:id" | "/estoque" | "/comandas" | "/tarefas" | "/clientes" | "/usuarios" | "/relatorios" | "/relatorios/fluxo-de-caixa" | "/relatorios/estoque-baixo" | "/relatorios/comandas";
+    page: "/" | "/login" | "/finance" | "/finance/categories" | "/torneios" | "/torneios/:id" | "/estoque" | "/comandas" | "/tarefas" | "/clientes" | "/usuarios" | "/relatorios" | "/relatorios/fluxo-de-caixa" | "/relatorios/estoque-baixo" | "/relatorios/comandas" | "/relatorios/projecoes";
   };
   "pages/Auth/LoginPage.tsx": {
     id: "pages/Auth/LoginPage";
@@ -71,7 +74,7 @@ type RouteFiles = {
   };
   "components/AdminLayout.tsx": {
     id: "components/AdminLayout";
-    page: "/" | "/finance" | "/finance/categories" | "/torneios" | "/torneios/:id" | "/estoque" | "/comandas" | "/tarefas" | "/clientes" | "/usuarios" | "/relatorios" | "/relatorios/fluxo-de-caixa" | "/relatorios/estoque-baixo" | "/relatorios/comandas";
+    page: "/" | "/finance" | "/finance/categories" | "/torneios" | "/torneios/:id" | "/estoque" | "/comandas" | "/tarefas" | "/clientes" | "/usuarios" | "/relatorios" | "/relatorios/fluxo-de-caixa" | "/relatorios/estoque-baixo" | "/relatorios/comandas" | "/relatorios/projecoes";
   };
   "pages/Dashboard/DashboardPage.tsx": {
     id: "pages/Dashboard/DashboardPage";
@@ -129,6 +132,10 @@ type RouteFiles = {
     id: "pages/Reports/TabsReportPage";
     page: "/relatorios/comandas";
   };
+  "pages/Reports/ForecastPage.tsx": {
+    id: "pages/Reports/ForecastPage";
+    page: "/relatorios/projecoes";
+  };
 };
 
 type RouteModules = {
@@ -149,4 +156,5 @@ type RouteModules = {
   "pages/Reports/CashFlowPage": typeof import("./src/pages/Reports/CashFlowPage.tsx");
   "pages/Reports/LowStockPage": typeof import("./src/pages/Reports/LowStockPage.tsx");
   "pages/Reports/TabsReportPage": typeof import("./src/pages/Reports/TabsReportPage.tsx");
+  "pages/Reports/ForecastPage": typeof import("./src/pages/Reports/ForecastPage.tsx");
 };

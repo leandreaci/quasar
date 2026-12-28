@@ -32,6 +32,7 @@ export default function AdminLayout() {
     if (path.startsWith('/relatorios/fluxo-de-caixa')) return 'Fluxo de caixa';
     if (path.startsWith('/relatorios/estoque-baixo')) return 'Estoque baixo';
     if (path.startsWith('/relatorios/comandas')) return 'Comandas por dia';
+    if (path.startsWith('/relatorios')) return 'Relatórios';
     return 'Dashboard';
   };
 
@@ -92,10 +93,7 @@ export default function AdminLayout() {
           <MenuLink to="/torneios" icon="fa-trophy">Torneios</MenuLink>
           <MenuLink to="/usuarios" icon="fa-user-shield">Usuários</MenuLink>
           <MenuLink to="/clientes" icon="fa-users">Clientes</MenuLink>
-          <p className="pt-6 pb-2 px-3 text-xs font-semibold text-faint">Relatórios</p>
-          <MenuLink to="/relatorios/fluxo-de-caixa" icon="fa-chart-column">Fluxo de caixa</MenuLink>
-          <MenuLink to="/relatorios/comandas" icon="fa-calendar-day">Comandas por dia</MenuLink>
-          <MenuLink to="/relatorios/estoque-baixo" icon="fa-triangle-exclamation">Estoque baixo</MenuLink>
+          <MenuLink to="/relatorios" icon="fa-chart-column">Relatórios</MenuLink>
         </nav>
 
         <div className="p-4 border-t border-line flex items-center justify-between gap-2">

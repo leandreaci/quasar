@@ -46,6 +46,9 @@ type Pages = {
   "/usuarios": {
     params: {};
   };
+  "/relatorios": {
+    params: {};
+  };
   "/relatorios/fluxo-de-caixa": {
     params: {};
   };
@@ -60,7 +63,7 @@ type Pages = {
 type RouteFiles = {
   "root.tsx": {
     id: "root";
-    page: "/" | "/login" | "/finance" | "/finance/categories" | "/torneios" | "/torneios/:id" | "/estoque" | "/comandas" | "/tarefas" | "/clientes" | "/usuarios" | "/relatorios/fluxo-de-caixa" | "/relatorios/estoque-baixo" | "/relatorios/comandas";
+    page: "/" | "/login" | "/finance" | "/finance/categories" | "/torneios" | "/torneios/:id" | "/estoque" | "/comandas" | "/tarefas" | "/clientes" | "/usuarios" | "/relatorios" | "/relatorios/fluxo-de-caixa" | "/relatorios/estoque-baixo" | "/relatorios/comandas";
   };
   "pages/Auth/LoginPage.tsx": {
     id: "pages/Auth/LoginPage";
@@ -68,7 +71,7 @@ type RouteFiles = {
   };
   "components/AdminLayout.tsx": {
     id: "components/AdminLayout";
-    page: "/" | "/finance" | "/finance/categories" | "/torneios" | "/torneios/:id" | "/estoque" | "/comandas" | "/tarefas" | "/clientes" | "/usuarios" | "/relatorios/fluxo-de-caixa" | "/relatorios/estoque-baixo" | "/relatorios/comandas";
+    page: "/" | "/finance" | "/finance/categories" | "/torneios" | "/torneios/:id" | "/estoque" | "/comandas" | "/tarefas" | "/clientes" | "/usuarios" | "/relatorios" | "/relatorios/fluxo-de-caixa" | "/relatorios/estoque-baixo" | "/relatorios/comandas";
   };
   "pages/Dashboard/DashboardPage.tsx": {
     id: "pages/Dashboard/DashboardPage";
@@ -110,6 +113,10 @@ type RouteFiles = {
     id: "pages/Users/UsersPage";
     page: "/usuarios";
   };
+  "pages/Reports/ReportsPage.tsx": {
+    id: "pages/Reports/ReportsPage";
+    page: "/relatorios";
+  };
   "pages/Reports/CashFlowPage.tsx": {
     id: "pages/Reports/CashFlowPage";
     page: "/relatorios/fluxo-de-caixa";
@@ -138,6 +145,7 @@ type RouteModules = {
   "pages/Tasks/TasksPage": typeof import("./src/pages/Tasks/TasksPage.tsx");
   "pages/Customers/CustomersPage": typeof import("./src/pages/Customers/CustomersPage.tsx");
   "pages/Users/UsersPage": typeof import("./src/pages/Users/UsersPage.tsx");
+  "pages/Reports/ReportsPage": typeof import("./src/pages/Reports/ReportsPage.tsx");
   "pages/Reports/CashFlowPage": typeof import("./src/pages/Reports/CashFlowPage.tsx");
   "pages/Reports/LowStockPage": typeof import("./src/pages/Reports/LowStockPage.tsx");
   "pages/Reports/TabsReportPage": typeof import("./src/pages/Reports/TabsReportPage.tsx");

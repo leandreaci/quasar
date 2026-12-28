@@ -50,7 +50,7 @@ export default function LowStockPage() {
 
   return (
     <div className="max-w-7xl mx-auto space-y-8">
-      <PageHeader title="Estoque baixo" description={`Itens da conveniência com ${LOW_STOCK_THRESHOLD} unidades ou menos.`}>
+      <PageHeader title="Estoque baixo" back={{ to: '/relatorios', label: 'Voltar para Relatórios' }} description={`Itens da conveniência com ${LOW_STOCK_THRESHOLD} unidades ou menos.`}>
         <Stats>
           <Stat label="Esgotados" className={status === 'ready' && soldOut ? 'text-rose-300' : ''}>{count(soldOut)}</Stat>
           <Stat label="Acabando" className={status === 'ready' && low.length > soldOut ? 'text-rare' : ''}>{count(low.length - soldOut)}</Stat>

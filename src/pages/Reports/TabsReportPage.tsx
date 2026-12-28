@@ -107,7 +107,7 @@ export default function TabsReportPage() {
 
   return (
     <div className="max-w-7xl mx-auto space-y-8">
-      <PageHeader title="Comandas por dia" description="Comandas pagas, pelo dia do pagamento." />
+      <PageHeader title="Comandas por dia" back={{ to: '/relatorios', label: 'Voltar para Relatórios' }} description="Comandas pagas, pelo dia do pagamento." />
       <PeriodFilter period={period} presets={PRESETS} error={error} onChange={changePeriod} />
 
       <div className="space-y-3">

@@ -48,7 +48,7 @@ export default function CashFlowPage() {
 
   return (
     <div className="max-w-7xl mx-auto space-y-8">
-      <PageHeader title="Fluxo de caixa" description="Quanto entrou, quanto saiu e como o saldo mudou no período." />
+      <PageHeader title="Fluxo de caixa" back={{ to: '/relatorios', label: 'Voltar para Relatórios' }} description="Quanto entrou, quanto saiu e como o saldo mudou no período." />
 
       <PeriodFilter period={period} presets={PRESETS} error={error} onChange={changePeriod} />
 

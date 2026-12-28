@@ -13,6 +13,7 @@ export default [
     route("tarefas", "pages/Tasks/TasksPage.tsx"),
     route("clientes", "pages/Customers/CustomersPage.tsx"),
     route("usuarios", "pages/Users/UsersPage.tsx"),
+    route("relatorios", "pages/Reports/ReportsPage.tsx"),
     route("relatorios/fluxo-de-caixa", "pages/Reports/CashFlowPage.tsx"),
     route("relatorios/estoque-baixo", "pages/Reports/LowStockPage.tsx"),
     route("relatorios/comandas", "pages/Reports/TabsReportPage.tsx")

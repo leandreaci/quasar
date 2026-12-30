@@ -1,11 +1,11 @@
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo, useCallback } from 'react';
 import { useForm } from 'react-hook-form';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { apiMessage } from '../../services/api';
 import { customerService } from '../../services/customerService';
 import { customerSchema } from '../../schemas/customerSchema';
 import type { Customer, CustomerInput } from '../../types/customer';
-import { formatCurrency, formatPhone, normalizeText, onlyDigits } from '../../utils/format';
+import { formatCurrency, formatDateTime, formatPhone, normalizeText, onlyDigits } from '../../utils/format';
 import { useToast } from '../../hooks/useToast';
 import { EmptyState, Field, FieldError, Icon, ListSkeleton, LoadError, PageHeader, Stat, Stats, Toast } from '../../components/ui';
 import Modal from '../../components/ui/Modal';
@@ -22,16 +22,17 @@ const matches = (customer: Customer, search: string) => {
 
 /** Sem e-mail, continua focável (aria-disabled) para o motivo aparecer também no teclado e no toque. */
 function CreditButton({ customer, onClick }: { customer: Customer; onClick: () => void }) {
-  const label = `Consultar crédito de ${customer.name}`;
+  const action = customer.ligaCreditAt ? 'Atualizar saldo' : 'Consultar saldo';
+  const label = `${action} de ${customer.name}`;
   if (customer.email) {
-    return <button type="button" onClick={onClick} aria-label={label} className={linkClass}>Consultar crédito</button>;
+    return <button type="button" onClick={onClick} aria-label={label} className={linkClass}>{action}</button>;
   }
   const tooltipId = `credit-tooltip-${customer.id}`;
   return (
     <span className="group relative inline-block">
-      <button type="button" aria-disabled="true" aria-label={label} aria-describedby={tooltipId} className={`${linkClass} text-faint! no-underline! cursor-not-allowed!`}>Consultar crédito</button>
+      <button type="button" aria-disabled="true" aria-label={label} aria-describedby={tooltipId} className={`${linkClass} text-faint! no-underline! cursor-not-allowed!`}>{action}</button>
       <span id={tooltipId} role="tooltip" className="invisible absolute bottom-full left-0 z-20 w-56 rounded-lg border border-line bg-raised px-3 py-2 text-sm text-fg shadow-lg group-hover:visible group-focus-within:visible">
-        O e-mail é obrigatório para consultar o crédito. Edite o cliente para cadastrar.
+        O e-mail é obrigatório para consultar o saldo. Edite o cliente para cadastrar.
       </span>
     </span>
   );
@@ -39,7 +40,8 @@ function CreditButton({ customer, onClick }: { customer: Customer; onClick: () =
 
 export default function CustomersPage() {
   const [customers, setCustomers] = useState<Customer[]>([]);
-  const [creditFor, setCreditFor] = useState<Customer | null>(null);
+  const [creditId, setCreditId] = useState<string | null>(null);
+  const creditFor = customers.find((c) => c.id === creditId) ?? null;
   const [status, setStatus] = useState<'loading' | 'ready' | 'error'>('loading');
   const [reloadKey, setReloadKey] = useState(0);
   const [searchTerm, setSearchTerm] = useState('');
@@ -71,6 +73,8 @@ export default function CustomersPage() {
   }, [reloadKey]);
 
   const reload = () => setReloadKey((k) => k + 1);
+
+  const replaceCustomer = useCallback((updated: Customer) => setCustomers((list) => list.map((c) => (c.id === updated.id ? updated : c))), []);
 
   const filtered = useMemo(() => customers.filter((c) => matches(c, searchTerm)), [customers, searchTerm]);
 
@@ -162,7 +166,10 @@ export default function CustomersPage() {
                   <a href={`tel:+55${customer.phone}`} className={linkClass}>{formatPhone(customer.phone)}</a>
                   <p className="text-sm text-muted break-words">{customer.address || 'Sem endereço'}</p>
                   <div>
-                    <CreditButton customer={customer} onClick={() => setCreditFor(customer)} />
+                    <p className="text-xs text-muted">Saldo na Liga</p>
+                    <p className="font-semibold">{customer.ligaCreditAt && customer.ligaCredit !== null ? formatCurrency(customer.ligaCredit) : '—'}</p>
+                    {customer.ligaCreditAt && <p className="text-xs text-muted">em {formatDateTime(customer.ligaCreditAt)}</p>}
+                    <CreditButton customer={customer} onClick={() => setCreditId(customer.id)} />
                     {customer.credit > 0 && <p className="text-sm text-muted">{formatCurrency(customer.credit)} no Quasar</p>}
                   </div>
                 </div>
@@ -183,7 +190,7 @@ export default function CustomersPage() {
         )}
       </section>
 
-      <CreditModal customer={creditFor} onClose={() => setCreditFor(null)} onSaved={(message) => { setCreditFor(null); showToast(message); reload(); }} />
+      <CreditModal customer={creditFor} onClose={() => setCreditId(null)} onRefreshed={replaceCustomer} onSaved={(message) => { setCreditId(null); showToast(message); reload(); }} />
 
       <Modal open={formOpen} onClose={closeForm} title={editing ? 'Editar cliente' : 'Novo cliente'} description={editing?.name} keepOnOutsideClick>
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>

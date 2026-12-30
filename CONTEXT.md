@@ -49,7 +49,7 @@ O Quasar é o sistema interno da Void Store, uma loja de cards (TCG). É usado n
 - Se o valor mudou em outro aparelho, a cobrança é recusada.
 
 **Clientes e crédito**
-- "Consultar crédito" busca o saldo na LigaMagic pelo e-mail do cliente (`LigaCreditService`, `CREDIT_API_URL` e `CREDIT_API_KEY`). O botão fica desabilitado sem e-mail. Só consulta: não grava e não vale como pagamento.
+- A lista mostra o campo "Saldo na Liga". "Consultar saldo" ou "Atualizar saldo" busca o saldo na LigaMagic pelo e-mail do cliente (`LigaCreditService`, `CREDIT_API_URL` e `CREDIT_API_KEY`). O botão fica desabilitado sem e-mail. O último saldo fica em `customers.liga_credit`, com a data em `liga_credit_at`, e só muda em "Atualizar saldo". Trocar o e-mail apaga o saldo guardado. Não vale como pagamento.
 - O crédito registrado no Quasar é outro saldo, usado nas comandas. A tela não adiciona mais; só permite retirar o que já existe.
 - O saldo é a soma das movimentações e nunca fica negativo.
 - Cliente com comanda sem pagar ou com crédito não pode ser excluído.

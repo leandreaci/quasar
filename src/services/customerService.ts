@@ -22,6 +22,12 @@ export const customerService = {
     return toCustomer(response.data.data);
   },
 
+  /** Consulta a LigaMagic e guarda o saldo no cadastro. Leva cerca de 15 segundos. */
+  async refreshLigaCredit(id: string): Promise<Customer> {
+    const response = await api.post<{ data: Customer }>(`${ENDPOINT}/${id}/liga-credit`);
+    return toCustomer(response.data.data);
+  },
+
   /** A API recusa quem tem comanda aberta ou crédito. */
   async deleteCustomer(id: string): Promise<void> {
     await api.delete(`${ENDPOINT}/${id}`);

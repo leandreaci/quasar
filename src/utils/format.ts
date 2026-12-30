@@ -51,3 +51,7 @@ export const localDay = (date = new Date()): string => {
   const pad = (n: number) => String(n).padStart(2, '0');
   return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
 };
+
+/** Data e hora curtas, no horário de quem está vendo: "30/12/2026, 19:31". */
+export const formatDateTime = (iso: string): string =>
+  new Date(iso).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' });

@@ -1,9 +1,10 @@
-import { useEffect, useState, type FormEvent } from 'react';
+import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
 import { apiMessage } from '../../services/api';
 import { creditService } from '../../services/creditService';
+import { customerService } from '../../services/customerService';
 import type { Customer } from '../../types/customer';
-import { formatCurrency, formatCurrencyInput, parseCurrencyString } from '../../utils/format';
-import { Field, FieldError, LoadError } from '../../components/ui';
+import { formatCurrency, formatCurrencyInput, formatDateTime, parseCurrencyString } from '../../utils/format';
+import { Field, FieldError, Icon, LoadError } from '../../components/ui';
 import Modal from '../../components/ui/Modal';
 import { buttonClass, inputClass } from '../../components/ui/styles';
 
@@ -11,14 +12,15 @@ interface CreditModalProps {
   customer: Customer | null;
   onClose: () => void;
   onSaved: (message: string) => void;
+  onRefreshed: (customer: Customer) => void;
 }
 
-export default function CreditModal({ customer, onClose, onSaved }: CreditModalProps) {
+export default function CreditModal({ customer, onClose, onSaved, onRefreshed }: CreditModalProps) {
   return (
     <Modal open={!!customer} onClose={onClose} title="Crédito na LigaMagic" description={customer?.name} keepOnOutsideClick>
       {customer && (
         <div key={customer.id} className="space-y-6">
-          <LigaBalance customer={customer} />
+          <LigaBalance customer={customer} onRefreshed={onRefreshed} />
           {customer.credit > 0 && <LocalCredit customer={customer} onSaved={onSaved} />}
         </div>
       )}
@@ -54,30 +56,47 @@ function Waiting() {
   );
 }
 
-function LigaBalance({ customer }: { customer: Customer }) {
-  const [balance, setBalance] = useState<number | null>(null);
+/** O saldo guardado já aparece na lista; abrir o popup é pedir um novo. */
+function LigaBalance({ customer, onRefreshed }: { customer: Customer; onRefreshed: (customer: Customer) => void }) {
   const [error, setError] = useState('');
-  const [reloadKey, setReloadKey] = useState(0);
+  const [loading, setLoading] = useState(true);
+  const started = useRef(false);
+
+  const refresh = useCallback(async () => {
+    setLoading(true);
+    setError('');
+    try {
+      // Mesmo com o popup fechado, a lista recebe o saldo quando a resposta chegar.
+      onRefreshed(await customerService.refreshLigaCredit(customer.id));
+    } catch (e) {
+      console.error('Error refreshing Liga credit:', e);
+      setError(apiMessage(e, 'Não foi possível consultar o crédito agora.'));
+    } finally {
+      setLoading(false);
+    }
+  }, [customer.id, onRefreshed]);
 
   useEffect(() => {
-    let active = true;
-    creditService.getLigaBalance(customer.id)
-      .then((value) => { if (active) setBalance(value); })
-      .catch((e) => {
-        console.error('Error fetching Liga credit:', e);
-        if (active) setError(apiMessage(e, 'Não foi possível consultar o crédito agora.'));
-      });
-    return () => { active = false; };
-  }, [customer.id, reloadKey]);
+    // A consulta é cara: não pode repetir quando o React refaz o efeito.
+    if (started.current) return;
+    started.current = true;
+    void refresh();
+  }, [refresh]);
 
-  if (error) return <LoadError message={error} onRetry={() => { setError(''); setReloadKey((k) => k + 1); }} />;
-  if (balance === null) return <Waiting />;
+  if (loading) return <Waiting />;
+  if (!customer.ligaCreditAt || customer.ligaCredit === null) {
+    return error ? <LoadError message={error} onRetry={refresh} /> : null;
+  }
   return (
-    <p role="status">
-      <span className="block text-sm text-muted">Saldo</span>
-      <span className="block text-3xl font-extrabold">{formatCurrency(balance)}</span>
-      <span className="mt-1 block text-sm text-muted break-words">Consultado agora por {customer.email}</span>
-    </p>
+    <div className="space-y-4">
+      <p role="status">
+        <span className="block text-sm text-muted">Saldo</span>
+        <span className="block text-3xl font-extrabold">{formatCurrency(customer.ligaCredit)}</span>
+        <span className="mt-1 block text-sm text-muted">Atualizado em {formatDateTime(customer.ligaCreditAt)}</span>
+      </p>
+      <FieldError message={error && `${error} O saldo acima é o da última consulta.`} />
+      <button type="button" onClick={refresh} className={`${buttonClass('primary')} w-full`}><Icon name="fa-rotate" />Atualizar saldo</button>
+    </div>
   );
 }
 

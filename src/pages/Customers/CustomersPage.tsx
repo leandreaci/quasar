@@ -12,13 +12,30 @@ import Modal from '../../components/ui/Modal';
 import { buttonClass, iconButtonClass, inputClass, linkClass } from '../../components/ui/styles';
 import CreditModal from './CreditModal';
 
-const EMPTY_FORM: CustomerInput = { name: '', phone: '', ligaId: '', address: '' };
+const EMPTY_FORM: CustomerInput = { name: '', email: '', phone: '', ligaId: '', address: '' };
 
 const matches = (customer: Customer, search: string) => {
   const term = normalizeText(search.trim());
   const digits = onlyDigits(search);
-  return normalizeText(`${customer.name} ${customer.address}`).includes(term) || (digits !== '' && customer.phone.includes(digits));
+  return normalizeText(`${customer.name} ${customer.email ?? ''} ${customer.address}`).includes(term) || (digits !== '' && customer.phone.includes(digits));
 };
+
+/** Sem e-mail, continua focável (aria-disabled) para o motivo aparecer também no teclado e no toque. */
+function CreditButton({ customer, onClick }: { customer: Customer; onClick: () => void }) {
+  const label = `Consultar crédito de ${customer.name}`;
+  if (customer.email) {
+    return <button type="button" onClick={onClick} aria-label={label} className={linkClass}>Consultar crédito</button>;
+  }
+  const tooltipId = `credit-tooltip-${customer.id}`;
+  return (
+    <span className="group relative inline-block">
+      <button type="button" aria-disabled="true" aria-label={label} aria-describedby={tooltipId} className={`${linkClass} text-faint! no-underline! cursor-not-allowed!`}>Consultar crédito</button>
+      <span id={tooltipId} role="tooltip" className="invisible absolute bottom-full left-0 z-20 w-56 rounded-lg border border-line bg-raised px-3 py-2 text-sm text-fg shadow-lg group-hover:visible group-focus-within:visible">
+        O e-mail é obrigatório para consultar o crédito. Edite o cliente para cadastrar.
+      </span>
+    </span>
+  );
+}
 
 export default function CustomersPage() {
   const [customers, setCustomers] = useState<Customer[]>([]);
@@ -61,7 +78,7 @@ export default function CustomersPage() {
   const openForm = (customer: Customer | null) => {
     setEditing(customer);
     setSaveError('');
-    reset(customer ? { name: customer.name, phone: formatPhone(customer.phone), ligaId: customer.ligaId ?? '', address: customer.address } : EMPTY_FORM);
+    reset(customer ? { name: customer.name, email: customer.email ?? '', phone: formatPhone(customer.phone), ligaId: customer.ligaId ?? '', address: customer.address } : EMPTY_FORM);
     setFormOpen(true);
   };
 
@@ -115,7 +132,7 @@ export default function CustomersPage() {
         <div className="flex flex-col sm:flex-row gap-3">
           <div className="relative flex-1">
             <Icon name="fa-magnifying-glass" className="absolute left-3.5 top-1/2 -translate-y-1/2 text-faint text-sm" />
-            <input type="search" value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} placeholder="Buscar por nome, telefone ou endereço" aria-label="Buscar cliente" className={`${inputClass()} pl-10!`} />
+            <input type="search" value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} placeholder="Buscar por nome, e-mail, telefone ou endereço" aria-label="Buscar cliente" className={`${inputClass()} pl-10!`} />
           </div>
           <button type="button" onClick={() => openForm(null)} className={buttonClass()}><Icon name="fa-plus" />Novo cliente</button>
         </div>
@@ -138,12 +155,16 @@ export default function CustomersPage() {
             {filtered.map((customer) => (
               <li key={customer.id} className="flex flex-wrap items-center gap-x-4 gap-y-2 py-3 px-2">
                 <div className="flex-1 min-w-0 md:grid md:grid-cols-2 xl:grid-cols-[minmax(0,1fr)_9rem_minmax(0,1.3fr)_11rem] md:items-center md:gap-x-6">
-                  <p className="font-semibold break-words">{customer.name}</p>
+                  <div className="min-w-0">
+                    <p className="font-semibold break-words">{customer.name}</p>
+                    <p className="text-sm text-muted break-words">{customer.email || 'Sem e-mail'}</p>
+                  </div>
                   <a href={`tel:+55${customer.phone}`} className={linkClass}>{formatPhone(customer.phone)}</a>
                   <p className="text-sm text-muted break-words">{customer.address || 'Sem endereço'}</p>
-                  <button type="button" onClick={() => setCreditFor(customer)} aria-label={`Crédito de ${customer.name}`} className={`${linkClass} justify-self-start`}>
-                    {customer.credit > 0 ? `${formatCurrency(customer.credit)} de crédito` : 'Adicionar crédito'}
-                  </button>
+                  <div>
+                    <CreditButton customer={customer} onClick={() => setCreditFor(customer)} />
+                    {customer.credit > 0 && <p className="text-sm text-muted">{formatCurrency(customer.credit)} no Quasar</p>}
+                  </div>
                 </div>
                 {confirmDelete === customer.id ? (
                   <div className="grid grid-cols-2 gap-2 w-full sm:flex sm:w-auto">
@@ -168,6 +189,9 @@ export default function CustomersPage() {
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
           <Field label="Nome" error={errors.name?.message}>
             <input type="text" data-autofocus autoComplete="off" {...register('name')} aria-invalid={!!errors.name} className={inputClass(!!errors.name)} />
+          </Field>
+          <Field label="E-mail" error={errors.email?.message}>
+            <input type="email" autoComplete="off" placeholder="nome@exemplo.com" {...register('email')} aria-invalid={!!errors.email} className={inputClass(!!errors.email)} />
           </Field>
           <Field label="Telefone" error={errors.phone?.message}>
             <input

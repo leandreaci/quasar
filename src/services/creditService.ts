@@ -1,12 +1,12 @@
 import api from './api';
-import type { CreditMovement } from '../types/credit';
 
-/** Crédito da loja. O saldo de cada cliente vem em `Customer.credit`. */
+/** Crédito na LigaMagic e crédito registrado no Quasar, cujo saldo vem em `Customer.credit`. */
 export const creditService = {
-  /** Extrato do cliente, do mais recente para o mais antigo. */
-  async getMovements(customerId: string): Promise<CreditMovement[]> {
-    const response = await api.get<{ data: CreditMovement[] }>(`/customer/${customerId}/credit`);
-    return response.data.data;
+  /** Saldo do cliente na LigaMagic, consultado na hora. Leva cerca de 15 segundos. */
+  async getLigaBalance(customerId: string): Promise<number> {
+    const response = await api.get<{ data: { balance: number } }>(`/customer/${customerId}/liga-credit`);
+    if (typeof response.data?.data?.balance !== 'number') throw new Error('Resposta inesperada de /liga-credit');
+    return response.data.data.balance;
   },
 
   /** Valor positivo adiciona, negativo retira. */

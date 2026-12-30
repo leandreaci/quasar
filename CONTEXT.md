@@ -66,7 +66,8 @@ O Quasar é o sistema interno da Void Store, uma loja de cards (TCG). É usado n
 **Pedidos e saques da LigaMagic/LigaSegura**
 - `imap:import-withdrawals` lê os e-mails "Saque realizado" e lança cada saque como saída.
 - O número da transação é único em `withdrawals`: o mesmo saque não entra duas vezes.
-- `imap:import-orders` lê os e-mails "Pagamento Aprovado" e lança cada pedido como entrada, com controle em `orders`.
+- `imap:import-orders` lê os e-mails "Pagamento Aprovado" e "Comprovante de Pagamento adicionado" e lança cada pedido como entrada, com controle em `orders`.
+- O comprovante é enviado pelo comprador e entra no caixa sem conferência automática.
 - Cancelamentos e estornos não são importados.
 
 ## Decisões técnicas

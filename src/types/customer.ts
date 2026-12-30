@@ -3,6 +3,8 @@ export interface Customer {
   name: string;
   /** Somente dígitos, com DDD. A máscara é aplicada na exibição. */
   phone: string;
+  /** Identificador do cliente na Liga, para integrações. Na tela aparece como "Nick na Liga". */
+  ligaId: string;
   address: string;
   /** Saldo de crédito da loja. */
   credit: number;

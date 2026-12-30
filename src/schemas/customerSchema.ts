@@ -6,5 +6,6 @@ export const customerSchema = yup.object({
   phone: yup.string()
     .required('Informe o telefone')
     .test('phone', 'Informe o DDD e o número completo', (value) => [10, 11].includes(onlyDigits(value ?? '').length)),
+  ligaId: yup.string().trim().max(100, 'Use no máximo 100 caracteres').default(''),
   address: yup.string().trim().default(''),
 }).required();

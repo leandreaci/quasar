@@ -12,7 +12,7 @@ import Modal from '../../components/ui/Modal';
 import { buttonClass, iconButtonClass, inputClass, linkClass } from '../../components/ui/styles';
 import CreditModal from './CreditModal';
 
-const EMPTY_FORM: CustomerInput = { name: '', phone: '', address: '' };
+const EMPTY_FORM: CustomerInput = { name: '', phone: '', ligaId: '', address: '' };
 
 const matches = (customer: Customer, search: string) => {
   const term = normalizeText(search.trim());
@@ -29,7 +29,7 @@ export default function CustomersPage() {
   const [formOpen, setFormOpen] = useState(false);
   const [editing, setEditing] = useState<Customer | null>(null);
   const [saving, setSaving] = useState(false);
-  const [saveError, setSaveError] = useState(false);
+  const [saveError, setSaveError] = useState('');
   const [confirmDelete, setConfirmDelete] = useState<string | null>(null);
   const { toast, showToast } = useToast();
 
@@ -60,8 +60,8 @@ export default function CustomersPage() {
   /** Sem cliente, abre o cadastro; com cliente, abre a edição. */
   const openForm = (customer: Customer | null) => {
     setEditing(customer);
-    setSaveError(false);
-    reset(customer ? { name: customer.name, phone: formatPhone(customer.phone), address: customer.address } : EMPTY_FORM);
+    setSaveError('');
+    reset(customer ? { name: customer.name, phone: formatPhone(customer.phone), ligaId: customer.ligaId ?? '', address: customer.address } : EMPTY_FORM);
     setFormOpen(true);
   };
 
@@ -72,7 +72,7 @@ export default function CustomersPage() {
   const onSubmit = async (form: CustomerInput) => {
     const data = { ...form, phone: onlyDigits(form.phone) };
     setSaving(true);
-    setSaveError(false);
+    setSaveError('');
     try {
       if (editing) {
         await customerService.updateCustomer(editing.id, data);
@@ -85,7 +85,7 @@ export default function CustomersPage() {
       reload();
     } catch (e) {
       console.error('Error saving customer:', e);
-      setSaveError(true);
+      setSaveError(apiMessage(e, 'Não foi possível salvar. Seus dados continuam aqui; tente de novo.'));
     } finally {
       setSaving(false);
     }
@@ -180,11 +180,14 @@ export default function CustomersPage() {
               className={inputClass(!!errors.phone)}
             />
           </Field>
+          <Field label="Nick na Liga (opcional)" error={errors.ligaId?.message}>
+            <input type="text" autoComplete="off" autoCapitalize="none" spellCheck={false} {...register('ligaId')} aria-invalid={!!errors.ligaId} className={inputClass(!!errors.ligaId)} />
+          </Field>
           <Field label="Endereço (opcional)" error={errors.address?.message}>
             <input type="text" autoComplete="off" placeholder="Rua, número, bairro e cidade" {...register('address')} className={inputClass(!!errors.address)} />
           </Field>
           <div className="space-y-2 pt-2">
-            {saveError && <FieldError message="Não foi possível salvar. Seus dados continuam aqui; tente de novo." />}
+            <FieldError message={saveError} />
             <button type="submit" disabled={saving} className={buttonClass('primary', 'lg')}>
               {saving ? 'Salvando…' : editing ? 'Salvar alterações' : 'Cadastrar cliente'}
             </button>

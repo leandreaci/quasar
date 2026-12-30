@@ -51,6 +51,7 @@ O Quasar é o sistema interno da Void Store, uma loja de cards (TCG). É usado n
 **Clientes e crédito**
 - O saldo é a soma das movimentações e nunca fica negativo.
 - Cliente com comanda sem pagar ou com crédito não pode ser excluído.
+- `liga_id` (`ligaId` na API, "Nick na Liga" só na label) é opcional e serve de referência para integrações futuras. Dois clientes ativos não podem ter o mesmo.
 
 **Caixa**
 - Vendas da conveniência e comandas pagas entram sozinhas no caixa.
